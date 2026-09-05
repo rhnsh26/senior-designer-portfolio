@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/modernist-03c78fbd-842f-4e6d-915b-3a9c80c50aa3/styles.css">
+<script src="_ds/modernist-03c78fbd-842f-4e6d-915b-3a9c80c50aa3/_ds_bundle.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&amp;family=Caveat:wght@500;600&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="./image-slot.js"></script>
+<style>
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: #FFFFFF; color: #171717; font-family: 'Onest', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  * { box-sizing: border-box; }
+  a { color: #171717; text-decoration: none; }
+  a:hover { color: #E11D64; }
+  ::selection { background: #171717; color: #fff; }
+  button { font-family: inherit; }
+  .anim-on [data-reveal] { opacity: 0; transform: translateY(20px); transition: opacity .7s cubic-bezier(.22,1,.36,1), transform .7s cubic-bezier(.22,1,.36,1); }
+  .anim-on [data-reveal].in { opacity: 1; transform: none; }
+  .anim-on [data-scribble] path, .anim-on [data-scribble] line { stroke-dasharray: 600; stroke-dashoffset: 600; transition: stroke-dashoffset 1.1s cubic-bezier(.65,0,.35,1); }
+  .anim-on [data-scribble].in path, .anim-on [data-scribble].in line { stroke-dashoffset: 0; }
+  @keyframes rs-pulse { 0% { transform: scale(1); opacity: .55; } 70% { transform: scale(2.6); opacity: 0; } 100% { transform: scale(2.6); opacity: 0; } }
+  @keyframes mail-pop { 0% { transform: scale(1); } 40% { transform: scale(1.05); } 100% { transform: scale(1); } }
+  .mail-pulse { animation: mail-pop .35s cubic-bezier(.16,1,.3,1); }
+  @media (prefers-reduced-motion: reduce) { .mail-pulse { animation: none; } }
+  @keyframes rs-left { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  @keyframes rs-right { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+  .rs-track { scrollbar-width: none; }
+  .rs-track::-webkit-scrollbar { display: none; }
+  @media (max-width: 720px) { [data-desk] { display: none !important; } }
+  [data-mobile-toggle] { display: none; flex-direction: column; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 0; border: none; background: transparent; padding: 0; cursor: pointer; flex-shrink: 0; }
+  [data-mobile-toggle]:active .mnav-bar { background: #171717; }
+  @media (max-width: 720px) { [data-mobile-toggle] { display: flex !important; } }
+  .mnav-bar { display: block; width: 20px; height: 1.5px; background: #6E6E6E; border-radius: 1px; transition: transform .25s cubic-bezier(.22,1,.36,1), opacity .2s ease, background .2s ease; }
+  .mnav-bar + .mnav-bar { margin-top: 5px; }
+  .mnav-btn.open .mnav-bar1 { transform: translateY(6.5px) rotate(45deg); }
+  .mnav-btn.open .mnav-bar2 { opacity: 0; }
+  .mnav-btn.open .mnav-bar3 { transform: translateY(-6.5px) rotate(-45deg); }
+  .mnav-panel { position: absolute; top: calc(100% + 10px); right: 0; width: 240px; max-height: 0; opacity: 0; overflow: hidden; background: #fff; border-radius: 18px; border: 1px solid #EFEFEF; box-shadow: 0 24px 48px -20px rgba(23,23,23,.28), 0 4px 14px rgba(23,23,23,.06); transition: max-height .32s cubic-bezier(.22,1,.36,1), opacity .22s ease; }
+  .mnav-panel.open { max-height: 320px; opacity: 1; }
+  .mnav-panel-inner { padding: 8px; }
+  .mnav-link { display: flex; align-items: center; justify-content: space-between; height: 46px; padding: 0 14px; border-radius: 11px; font-size: 15px; font-weight: 500; color: #171717; }
+  .mnav-link:active { background: #F6F6F6; }
+  .mnav-link svg { color: #C4C4C4; flex-shrink: 0; }
+  .mnav-divider { height: 1px; background: #F0F0F0; margin: 6px 10px; }
+  .mnav-li { display: flex; align-items: center; justify-content: center; gap: 8px; height: 46px; margin: 2px 4px 4px; border-radius: 11px; background: #171717; color: #fff; font-size: 15px; font-weight: 500; }
+  .mnav-li:active { background: #000; }
+  @media (min-width: 721px) { .mnav-panel { display: none !important; } }
+  .gc-web { transform: rotate(1.4deg); transition: transform .3s ease-out; }
+  .gc-mob { transition: transform .3s ease-out; }
+  .gc-card:hover .gc-web { transform: rotate(1.4deg) scale(1.06); }
+  .gc-card:hover .gc-mob { transform: scale(1.055); }
+  .feat-inner { aspect-ratio: 16 / 9; }
+  @media (max-width: 720px) { .feat-inner { aspect-ratio: 4 / 3; } }
+  .feat-bg { perspective: 1200px; }
+  .feat-tilt { transition: transform .3s ease-out; transform-origin: bottom center; }
+  .feat-shot { transition: transform .1s ease-out; transform-origin: bottom center; }
+  .rs-story { background: transparent; transition: background .3s ease, border-color .3s ease; }
+  .rs-story-ic { transition: transform .3s ease, background .3s ease; }
+  .rs-story-ic svg { transition: transform .3s ease, stroke .3s ease; }
+  .cs-kicker { transition: color .3s ease; }
+  .cs-arrow { transition: transform .3s ease; }
+  .cs-shot { transition: transform .1s ease-out; transform-origin: center bottom; }
+  .cs-card:hover .cs-shot { transform: translateY(8px); }
+  .cs-card:hover .cs-kicker { color: #E11D64 !important; }
+  .cs-card:hover .cs-arrow { transform: translateX(4px); }
+  .has-cur, .has-cur * { cursor: none !important; }
+  .cur { position: fixed; top: 0; left: 0; z-index: 9999; pointer-events: none; opacity: 0; transition: opacity .2s ease; will-change: transform; }
+  .cur-arrow { position: absolute; top: -3px; left: -3px; color: #171717; transition: transform .22s cubic-bezier(.22,1,.36,1), opacity .18s ease; transform-origin: 0 0; }
+  .cur-hand { position: absolute; top: -7px; left: -8px; opacity: 0; transform: scale(.4) rotate(-16deg); transform-origin: 9px 4px; transition: transform .24s cubic-bezier(.22,1,.36,1), opacity .18s ease; filter: drop-shadow(0 2px 3px rgba(0,0,0,.18)); }
+  .cur-label { position: absolute; top: 40px; left: 16px; display: flex; align-items: center; height: 34px; padding: 0 16px; border-radius: 100px; background: #171717; color: #fff; font-size: 13px; font-weight: 500; letter-spacing: -0.1px; white-space: nowrap; transform: scale(.5); opacity: 0; transform-origin: 0 0; transition: transform .24s cubic-bezier(.22,1,.36,1), opacity .16s ease; }
+  .cur.cur-on .cur-arrow { transform: scale(.35); opacity: 0; }
+  .cur.cur-on .cur-hand { transform: scale(1) rotate(-16deg); opacity: 1; }
+  .cur.cur-on .cur-label { transform: scale(1); opacity: 1; }
+  .feat-article:hover .rs-story { background: #E11D64; border-color: #E11D64; color: #fff; }
+  .feat-article:hover .rs-story-ic { background: rgba(255,255,255,.22); transform: translateX(10px); }
+  .ab-wrap { display: grid; grid-template-columns: 1fr; gap: 56px; align-items: start; }
+  @media (min-width: 860px) { .ab-wrap { grid-template-columns: 360px 1fr; gap: 72px; } .ab-list { margin-top: 40px; } }
+  .ab-list { display: flex; flex-direction: column; }
+  .ab-row { padding: 22px 0; border-top: 1px solid #EAEAEA; cursor: default; }
+  .ab-row:first-child { border-top: none; padding-top: 4px; }
+  .ab-head { display: grid; grid-template-columns: auto auto 1fr; align-items: center; column-gap: 18px; }
+  .ab-ic { color: #C4C4C4; transition: color .3s ease; }
+  .ab-row:hover .ab-ic { color: #E11D64; }
+  .ab-h { margin: 0; font-size: clamp(15px, 1.3vw, 17px); font-weight: 600; letter-spacing: -0.4px; }
+  .ab-prev { min-width: 0; font-size: 13px; color: #A9A9A9; letter-spacing: -0.1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: opacity .25s ease; }
+  .ab-full { max-height: 0; overflow: hidden; margin: 0; opacity: 0; padding-left: 42px; font-size: 13.5px; line-height: 1.55; color: #6E6E6E; letter-spacing: -0.1px; transition: max-height .5s cubic-bezier(.22,1,.36,1), opacity .35s ease, margin-top .5s cubic-bezier(.22,1,.36,1); }
+  .ab-row:hover .ab-prev { opacity: 0; }
+  .ab-row:hover .ab-full { max-height: 160px; opacity: 1; margin-top: 14px; }
+  @media (max-width: 560px) { .ab-head { grid-template-columns: auto 1fr; } .ab-prev { display: none; } .ab-full { max-height: 200px; opacity: 1; margin-top: 12px; padding-left: 0; } }
+</style>
+</helmet>
+
+<x-import component="MouseEffects" from="./click-effects.jsx" sound="{{ clickSound }}" hint-size="0,0"></x-import>
+
+<div ref="{{ curRef }}" aria-hidden="true" class="cur">
+  <span class="cur-arrow">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="#171717"><path d="M5.4 2.9a1.1 1.1 0 0 0-1.6 1.24l4.05 15.02a1.1 1.1 0 0 0 2.03.18l2.5-5.1 5.42-1.26a1.1 1.1 0 0 0 .34-1.98z"></path></svg>
+  </span>
+  <span class="cur-hand">
+    <svg width="30" height="34" viewBox="0 0 30 34" fill="#fff" stroke="#171717" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M9 16 V6.5 a2.4 2.4 0 0 1 4.8 0 V13.5 h.2 a1.8 1.8 0 0 1 3.4 .6 V15 a1.8 1.8 0 0 1 3.5 .3 V16 a1.7 1.7 0 0 1 3.4 .4 V22.5 c0 4.2 -2.6 7.2 -7 7.2 h-2.6 c-2.4 0 -3.9 -.9 -5.2 -2.6 l-4.2 -5.6 a1.9 1.9 0 0 1 3 -2.3 L9 17.2 Z"></path></svg>
+  </span>
+  <span class="cur-label"></span>
+</div>
+
+<div style="max-width: 1030px; margin: 0 auto; padding: 0 32px;">
+
+  <header style="display: flex; align-items: center; justify-content: space-between; gap: 24px; position: sticky; top: 0; z-index: 50; padding: 14px 0;" style-before="content: ''; position: absolute; top: 0; bottom: 0; left: 50%; transform: translateX(-50%); width: 100vw; background: rgba(255,255,255,.86); backdrop-filter: blur(10px); z-index: -1;">
+    <a href="#top" style="display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 600; letter-spacing: -0.4px; color: #171717; white-space: nowrap; flex-shrink: 0;">
+      <span style="display: grid; place-items: center; width: 34px; height: 34px; flex-shrink: 0;">
+        <svg width="30" height="30" viewBox="0 0 100 100" fill="#171717" aria-hidden="true">
+          <path d="M50 0c3 26 8 34 20 40 12 6 22 7 30 10-26 3-34 8-40 20-6 12-7 22-10 30-3-26-8-34-20-40C18 54 8 53 0 50c26-3 34-8 40-20C46 18 47 8 50 0z"></path>
+          <path d="M84 62c1.4 12 3.7 15.6 9.2 18.4 5.5 2.8 10.1 3.2 13.8 4.6-12 1.4-15.6 3.7-18.4 9.2-2.8 5.5-3.2 10.1-4.6 13.8-1.4-12-3.7-15.6-9.2-18.4-5.5-2.8-10.1-3.2-13.8-4.6 12-1.4 15.6-3.7 18.4-9.2 2.8-5.5 3.2-10.1 4.6-13.8z" opacity=".55" transform="translate(-14 -14) scale(.86)"></path>
+        </svg>
+      </span>
+      Rohan Sharma
+    </a>
+
+    <nav data-desk="" style="position: relative; display: flex; align-items: center; gap: 0; padding: 5px; background: #F3F3F3; border-radius: 100px;">
+      <div style="{{ chipStyle }}"></div>
+      <a href="#work" onMouseEnter="{{ onNav0 }}" onMouseLeave="{{ onNavOut }}" style="position: relative; z-index: 1; width: 104px; height: 38px; display: flex; align-items: center; justify-content: center; gap: 5px; font-size: 14.5px; font-weight: 500; letter-spacing: -0.2px; color: #171717;">
+        <span style="{{ ico0 }}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>Work
+      </a>
+      <a href="#gallery" onMouseEnter="{{ onNav1 }}" onMouseLeave="{{ onNavOut }}" style="position: relative; z-index: 1; width: 104px; height: 38px; display: flex; align-items: center; justify-content: center; gap: 5px; font-size: 14.5px; font-weight: 500; letter-spacing: -0.2px; color: #171717;">
+        <span style="{{ ico1 }}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>Gallery
+      </a>
+      <a href="#about" onMouseEnter="{{ onNav2 }}" onMouseLeave="{{ onNavOut }}" style="position: relative; z-index: 1; width: 104px; height: 38px; display: flex; align-items: center; justify-content: center; gap: 5px; font-size: 14.5px; font-weight: 500; letter-spacing: -0.2px; color: #171717;">
+        <span style="{{ ico2 }}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>About
+      </a>
+    </nav>
+
+    <button data-mobile-toggle="" class="{{ mobileNavBtnClass }}" onClick="{{ toggleMobileNav }}" aria-label="{{ mobileNavAriaLabel }}" aria-expanded="{{ mobileNavExpanded }}" aria-controls="mobile-nav-panel">
+      <span class="mnav-bar mnav-bar1"></span>
+      <span class="mnav-bar mnav-bar2"></span>
+      <span class="mnav-bar mnav-bar3"></span>
+    </button>
+
+    <a data-desk="" href="https://www.linkedin.com/in/rhnsh26" target="_blank" rel="noopener" style="display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 18px; border-radius: 100px; background: #171717; color: #fff; font-size: 14px; font-weight: 500; letter-spacing: -0.1px; flex-shrink: 0;" style-hover="background: #000;">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 11-.02 5 2.5 2.5 0 01.02-5zM3 9h4v12H3zM10 9h3.8v1.7h.05c.53-.95 1.82-1.95 3.75-1.95C21.1 8.75 22 11 22 14.1V21h-4v-6.1c0-1.45-.52-2.45-1.82-2.45-1 0-1.6.67-1.86 1.32-.1.23-.12.55-.12.87V21h-4z"></path></svg>
+      LinkedIn
+    </a>
+
+    <div id="mobile-nav-panel" class="{{ mobileNavPanelClass }}">
+      <div class="mnav-panel-inner">
+        <a class="mnav-link" href="#work" onClick="{{ closeMobileNav }}">Work
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+        </a>
+        <a class="mnav-link" href="#gallery" onClick="{{ closeMobileNav }}">Gallery
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+        </a>
+        <a class="mnav-link" href="#about" onClick="{{ closeMobileNav }}">About
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+        </a>
+        <div class="mnav-divider"></div>
+        <a class="mnav-li" href="https://www.linkedin.com/in/rhnsh26" target="_blank" rel="noopener">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 11-.02 5 2.5 2.5 0 01.02-5zM3 9h4v12H3zM10 9h3.8v1.7h.05c.53-.95 1.82-1.95 3.75-1.95C21.1 8.75 22 11 22 14.1V21h-4v-6.1c0-1.45-.52-2.45-1.82-2.45-1 0-1.6.67-1.86 1.32-.1.23-.12.55-.12.87V21h-4z"></path></svg>
+          LinkedIn
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <section id="top" style="position: relative; padding: 40px 0 96px;">
+    <div aria-hidden="true" style="position: absolute; left: 50%; transform: translateX(-50%); width: 100vw; top: -70px; bottom: -80px; overflow: hidden; pointer-events: none; -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 52%, transparent 96%); mask-image: linear-gradient(to bottom, #000 0%, #000 52%, transparent 96%);">
+      <canvas ref="{{ gridRef }}" style="position: absolute; inset: 0; width: 100%; height: 100%;"></canvas>
+    </div>
+    <div style="position: relative;">
+    <div style="display: inline-flex; align-items: center; gap: 9px; height: 32px; padding: 0 15px 0 12px; margin: 0 0 28px; border: 1.5px solid #E4E4E4; border-radius: 100px;">
+      <span aria-hidden="true" style="position: relative; display: flex; width: 8px; height: 8px;">
+        <span style="position: absolute; inset: 0; border-radius: 50%; background: #E11D64; animation: rs-pulse 2s cubic-bezier(.2,.6,.3,1) infinite;"></span>
+        <span style="position: relative; width: 8px; height: 8px; border-radius: 50%; background: #E11D64;"></span>
+      </span>
+      <span style="font-size: 13px; font-weight: 500; letter-spacing: -0.1px; color: #171717;">Open to work</span>
+    </div>
+
+    <h1 style="margin: 0; max-width: 950px; font-size: clamp(26px, 3.7vw, 38px); line-height: 1.18; font-weight: 500; letter-spacing: -1.2px; text-wrap: pretty;">I’m a product designer who thinks like an engineer, moves fast, and <span style="font-family: 'Caveat', cursive; font-weight: 600; letter-spacing: 0; font-size: 1.16em; color: #E11D64;">obsesses over details</span>—using UI to earn trust and UX to turn great products into growing businesses.</h1>
+
+    <div style="position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 44px;">
+      <a href="assets/Rohan-Sharma-CV.pdf" target="_blank" rel="noopener" style="display: flex; align-items: center; gap: 10px; height: 52px; padding: 0 26px; border-radius: 100px; background: #171717; color: #fff; font-size: 16px; font-weight: 500; letter-spacing: -0.2px;" style-hover="background: #000;">
+        Get resume
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 11l5 5 5-5M5 20h14"></path></svg>
+      </a>
+      <button ref="{{ mailRef }}" class="{{ mailBtnClass }}" onClick="{{ copyEmail }}" style="position: relative; display: flex; align-items: center; gap: 10px; height: 52px; padding: 0 26px; border: 1.5px solid #E9E9E9; border-radius: 100px; background: #F6F6F6; color: #171717; font-size: 16px; font-weight: 500; letter-spacing: -0.2px; cursor: pointer;" style-hover="border-color: #171717;">
+        {{ mailLabel }}
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2.5"></rect><path d="M5 15V6a2 2 0 0 1 2-2h8"></path></svg>
+      </button>
+    </div>
+    </div>
+  </section>
+
+  <section id="work" style="padding: 88px 0 0;">
+    <div data-reveal="" style="margin: 0 0 40px;">
+      <h2 style="margin: 0; font-size: 30px; font-weight: 600; letter-spacing: -1.1px;">Featured work</h2>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 88px;">
+      <sc-for list="{{ featured }}" as="item" hint-placeholder-count="2">
+        <article data-reveal="" class="feat-article" style="perspective: 1400px;">
+          <a href="{{ item.href }}" class="feat-card" data-cursor="Read story" style="display: block; text-decoration: none; color: inherit; {{ item.frame }}">
+            <div class="feat-inner" style="{{ item.inner }}">
+              <sc-if value="{{ item.bleed }}" hint-placeholder-val="{{ true }}">
+                <div class="feat-bg" style="{{ item.bg }}">
+                  <div class="feat-tilt" style="{{ item.shotFrame }}">
+                    <div role="img" aria-label="{{ item.kicker }}" class="feat-shot" style="{{ item.shot }}"></div>
+                  </div>
+                </div>
+              </sc-if>
+              <sc-if value="{{ item.needsSlot }}" hint-placeholder-val="{{ true }}">
+                <image-slot id="{{ item.slotId }}" shape="rounded" radius="{{ item.slotRadius }}" placeholder="{{ item.slotHint }}"></image-slot>
+              </sc-if>
+            </div>
+          </a>
+          <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 28px; margin-top: 24px; flex-wrap: wrap;">
+            <a href="{{ item.href }}" data-cursor="Read story" style="display: block; text-decoration: none; color: inherit; max-width: 660px;">
+              <p style="margin: 0 0 12px; font-size: 12px; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; color: #8D8D8D;">{{ item.kicker }}</p>
+              <h3 style="margin: 0 0 12px; font-size: clamp(22px, 3vw, 31px); line-height: 1.14; font-weight: 600; letter-spacing: -1px;">{{ item.titleA }}<span data-count="" style="color: #E11D64;">{{ item.metric }}</span>{{ item.titleB }}</h3>
+              <p style="margin: 0; font-size: 16px; line-height: 1.55; color: #6E6E6E; letter-spacing: -0.1px;">{{ item.context }}</p>
+            </a>
+            <a class="rs-story" href="{{ item.href }}" data-cursor="Read story" style="display: flex; align-items: center; gap: 12px; height: 48px; padding: 0 14px 0 22px; border-radius: 100px; border: 1.5px solid #E4E4E4; font-size: 15px; font-weight: 500; flex-shrink: 0;">
+              Read story
+              <span class="rs-story-ic" style="display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #171717; color: #fff;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+              </span>
+            </a>
+          </div>
+        </article>
+      </sc-for>
+    </div>
+  </section>
+
+  <section style="padding: 104px 0 0;">
+    <div data-reveal="" style="margin: 0 0 36px;">
+      <h2 style="margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -0.7px;">Case studies &amp; other work</h2>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 40px 28px;">
+      <sc-for list="{{ studies }}" as="item" hint-placeholder-count="3">
+        <a href="{{ item.href }}" data-reveal="" class="cs-card" data-cursor="Open case study" style="display: block; color: inherit;">
+          <div style="{{ item.frame }}">
+            <div style="{{ item.inner }}">
+              <sc-if value="{{ item.hasImg }}" hint-placeholder-val="{{ false }}">
+                <div style="{{ item.bg }}">
+                  <div role="img" aria-label="{{ item.kicker }}" class="cs-shot" style="{{ item.shot }}"></div>
+                </div>
+              </sc-if>
+              <sc-if value="{{ item.needsSlot }}" hint-placeholder-val="{{ true }}">
+                <image-slot id="{{ item.slotId }}" class="cs-shot" shape="rect" placeholder="{{ item.slotHint }}"></image-slot>
+              </sc-if>
+            </div>
+          </div>
+          <p class="cs-kicker" style="display: flex; align-items: center; gap: 6px; margin: 18px 0 8px; font-size: 11.5px; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; color: #8D8D8D;">
+            {{ item.kicker }}
+            <svg class="cs-arrow" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+          </p>
+          <h3 style="margin: 0 0 8px; font-size: 19px; line-height: 1.25; font-weight: 600; letter-spacing: -0.5px;">{{ item.title }}</h3>
+          <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #6E6E6E; letter-spacing: -0.1px;">{{ item.context }}</p>
+        </a>
+      </sc-for>
+    </div>
+  </section>
+</div>
+
+<section id="gallery" style="padding: 112px 0 0;">
+  <div style="max-width: 1030px; margin: 0 auto; padding: 0 32px;">
+    <div data-reveal="" style="display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; margin: 0 0 32px;">
+      <div>
+        <h2 style="margin: 0 0 8px; font-size: 30px; font-weight: 600; letter-spacing: -1.1px;">Design gallery</h2>
+        <p style="margin: 0; font-size: 15px; color: #8D8D8D; letter-spacing: -0.1px;">Screens and interfaces pulled out of shipped work.</p>
+      </div>
+      <a href="https://www.figma.com/design/PYGFZLf2LqRiVUN9sFycGS/Design-Gallery?node-id=0-1&amp;p=f&amp;t=bjTadQ5DurCTgcu7-0" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 8px; flex-shrink: 0; font-size: 15px; font-weight: 500; letter-spacing: -0.2px; color: #171717;">
+        View all in Figma
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+      </a>
+    </div>
+  </div>
+
+  <div onMouseEnter="{{ marqueeEnter }}" onMouseLeave="{{ marqueeLeave }}" style="overflow: hidden; padding: 4px 0;">
+    <div ref="{{ trackRef }}" style="display: flex; gap: 20px; width: max-content; will-change: transform;">
+      <sc-for list="{{ galleryDoubled }}" as="card" hint-placeholder-count="20">
+        <div style="flex: 0 0 auto; width: {{ cardW }}; display: flex; flex-direction: column; gap: 12px;">
+          <div class="gc-card" data-cursor="View design" style="{{ card.box }}">
+            <div class="{{ card.cls }}" style="{{ card.img }}"></div>
+          </div>
+          <div>
+            <div style="font-size: 14px; font-weight: 500; letter-spacing: -0.2px; color: #171717;">{{ card.name }}</div>
+            <div style="font-size: 13px; letter-spacing: -0.1px; color: #9A9A9A; margin-top: 2px;">{{ card.desc }}</div>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
+  <div onMouseEnter="{{ marquee2Enter }}" onMouseLeave="{{ marquee2Leave }}" style="overflow: hidden; padding: 20px 0 4px;">
+    <div ref="{{ track2Ref }}" style="display: flex; gap: 20px; width: max-content; will-change: transform;">
+      <sc-for list="{{ galleryDoubled2 }}" as="card" hint-placeholder-count="20">
+        <div style="flex: 0 0 auto; width: {{ cardW }}; display: flex; flex-direction: column; gap: 12px;">
+          <div class="gc-card" data-cursor="View design" style="{{ card.box }}">
+            <div class="{{ card.cls }}" style="{{ card.img }}"></div>
+          </div>
+          <div>
+            <div style="font-size: 14px; font-weight: 500; letter-spacing: -0.2px; color: #171717;">{{ card.name }}</div>
+            <div style="font-size: 13px; letter-spacing: -0.1px; color: #9A9A9A; margin-top: 2px;">{{ card.desc }}</div>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<div style="max-width: 1030px; margin: 0 auto; padding: 0 32px;">
+  <section style="padding: 112px 0 0;">
+    <div data-reveal="" style="display: flex; align-items: baseline; gap: 14px; margin: 0 0 12px;">
+      <h2 style="margin: 0; font-size: 24px; font-weight: 600; letter-spacing: -1px;">My experience</h2>
+      <span style="font-family: 'Caveat', cursive; font-size: 19px; color: #8D8D8D;">7+ years</span>
+    </div>
+    <div style="border-top: 1px solid #ECECEC;">
+      <sc-for list="{{ roles }}" as="role" hint-placeholder-count="4">
+        <div data-reveal="" style="border-bottom: 1px solid #ECECEC;">
+          <button onClick="{{ role.onToggle }}" style="width: 100%; display: flex; align-items: center; gap: 20px; padding: 20px 2px; background: none; border: none; cursor: pointer; text-align: left;">
+            <div style="flex: 1 1 auto; min-width: 0;">
+              <div style="display: flex; align-items: center; gap: 12px;">
+                <span style="font-size: 16px; font-weight: 600; letter-spacing: -0.4px; color: #171717;">{{ role.company }}</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#B5B5B5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="{{ role.arrow }}"><path d="M6 9l6 6 6-6"></path></svg>
+              </div>
+              <span style="display: block; margin-top: 3px; font-size: 13px; color: #6E6E6E; letter-spacing: -0.1px;">{{ role.position }}</span>
+            </div>
+            <span style="font-size: 12px; letter-spacing: .06em; color: #8D8D8D; white-space: nowrap;">{{ role.dates }}</span>
+          </button>
+          <div style="{{ role.body }}">
+            <div style="min-height: 0; overflow: hidden;">
+              <p style="margin: 0; padding: 0 2px 24px; max-width: 640px; font-size: 13.5px; line-height: 1.6; color: #6E6E6E; letter-spacing: -0.1px;">{{ role.blurb }}</p>
+            </div>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <section id="about" style="padding: 112px 0 0;">
+    <div data-reveal="" class="ab-wrap">
+      <div>
+        <p style="margin: 0 0 22px; font-family: 'Caveat', cursive; font-size: 24px; font-weight: 600; letter-spacing: 0; color: #8D8D8D;">About me</p>
+        <h2 style="margin: 0 0 22px; font-size: clamp(22px, 2.4vw, 28px); line-height: 1.22; font-weight: 600; letter-spacing: -1px; text-wrap: pretty;">I turn complex ideas into products that look distinctive, trustful and enjoyable.</h2>
+        <p style="margin: 0 0 40px; font-size: 14.5px; line-height: 1.6; color: #6E6E6E; letter-spacing: -0.2px;">Seven years across gaming, sports and fintech. I own the work end to end — research, flows, interface, motion — and I ship it.</p>
+        <p style="margin: 0 0 16px; font-size: 13px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: #8D8D8D;">My skills</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 9px;">
+          <sc-for list="{{ tools }}" as="tool" hint-placeholder-count="12">
+            <span style="display: flex; align-items: center; height: 34px; padding: 0 15px; border-radius: 100px; background: #F6F6F6; font-size: 13px; font-weight: 500; letter-spacing: -0.1px; color: #171717;">{{ tool }}</span>
+          </sc-for>
+        </div>
+      </div>
+      <div class="ab-list">
+        <div class="ab-row">
+          <div class="ab-head">
+            <svg class="ab-ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="8 6 3 12 8 18"></polyline><polyline points="16 6 21 12 16 18"></polyline></svg>
+            <h3 class="ab-h">Engineer at heart</h3>
+            <span class="ab-prev">B.Tech in CS with MERN experience and JavaScript/Node.js certifications.</span>
+          </div>
+          <p class="ab-full">B.Tech in CS with MERN experience and JavaScript/Node.js certifications. I understand both the pixels and the code behind them.</p>
+        </div>
+        <div class="ab-row">
+          <div class="ab-head">
+            <svg class="ab-ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"></path></svg>
+            <h3 class="ab-h">Built for speed</h3>
+            <span class="ab-prev">Startup life taught me to move fast — turning research, ideas and flows…</span>
+          </div>
+          <p class="ab-full">Startup life taught me to move fast — turning research, ideas and flows into working prototypes, sometimes within a day.</p>
+        </div>
+        <div class="ab-row">
+          <div class="ab-head">
+            <svg class="ab-ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 15-6.7L21 8"></path><path d="M21 3v5h-5"></path><path d="M21 12a9 9 0 0 1-15 6.7L3 16"></path><path d="M3 21v-5h5"></path></svg>
+            <h3 class="ab-h">Self-taught, mistake-made</h3>
+            <span class="ab-prev">I learned design by doing, breaking and iterating…</span>
+          </div>
+          <p class="ab-full">I learned design by doing, breaking and iterating — designing not just for usability, but for how people feel and build trust.</p>
+        </div>
+        <div class="ab-row">
+          <div class="ab-head">
+            <svg class="ab-ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 17 9 11 13 15 21 7"></polyline><polyline points="15 7 21 7 21 13"></polyline></svg>
+            <h3 class="ab-h">Generalist → T shaped designer</h3>
+            <span class="ab-prev">Started out designing logos, social posts, brand assets and websites…</span>
+          </div>
+          <p class="ab-full">Started out designing logos, social posts, brand assets and websites — a bit of everything. My premium pitch decks even helped win funding. Gradually, I grew into UX.</p>
+        </div>
+        <div class="ab-row">
+          <div class="ab-head">
+            <svg class="ab-ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.7 5 5 1.7-5 1.7L12 16.4 10.3 11.4l-5-1.7 5-1.7z"></path><path d="M19 15l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"></path></svg>
+            <h3 class="ab-h">AI is my current playground</h3>
+            <span class="ab-prev">Experimenting with Claude skills, Agentic AI, RAG and LangChain…</span>
+          </div>
+          <p class="ab-full">Experimenting with Claude skills, Agentic AI, RAG and LangChain — figuring out how AI changes the way we design and build.</p>
+        </div>
+        <div class="ab-row">
+          <div class="ab-head">
+            <svg class="ab-ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"></circle><line x1="12" y1="2" x2="12" y2="6"></line><line x1="12" y1="18" x2="12" y2="22"></line><line x1="2" y1="12" x2="6" y2="12"></line><line x1="18" y1="12" x2="22" y2="12"></line></svg>
+            <h3 class="ab-h">Curious by default</h3>
+            <span class="ab-prev">Off the clock: Counter-Strike 2, science and engineering rabbit holes…</span>
+          </div>
+          <p class="ab-full">Off the clock: Counter-Strike 2, science and engineering rabbit holes, or procrastinating productively.</p>
+        </div>
+        <div class="ab-row">
+          <div class="ab-head">
+            <svg class="ab-ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16"></rect><line x1="7" y1="4" x2="7" y2="20"></line><line x1="17" y1="4" x2="17" y2="20"></line><line x1="3" y1="12" x2="21" y2="12"></line></svg>
+            <h3 class="ab-h">I like what happens behind the scene</h3>
+            <span class="ab-prev">Filmmaking fascinates me — camera, lighting, sound, pacing…</span>
+          </div>
+          <p class="ab-full">Filmmaking fascinates me — camera, lighting, sound, pacing and the tiny details that make a scene feel right. I notice the same in design.</p>
+        </div>
+        <div class="ab-row">
+          <div class="ab-head">
+            <svg class="ab-ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle><line x1="9" y1="18" x2="9" y2="5"></line><line x1="21" y1="16" x2="21" y2="3"></line><path d="M9 5l12-2"></path></svg>
+            <h3 class="ab-h">Classic musical taste</h3>
+            <span class="ab-prev">Kishore Kumar, R. D. Burman, Mohammed Rafi — old songs are a constant.</span>
+          </div>
+          <p class="ab-full">Kishore Kumar, R. D. Burman, Mohammed Rafi — old songs are a constant. My design taste evolved faster than my music taste.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+
+
+<div style="max-width: 1030px; margin: 0 auto; padding: 0 32px;">
+  <section style="padding: 72px 0 0; display: none;">
+    <p data-reveal="" style="margin: 0 0 18px; font-family: 'Caveat', cursive; font-size: 24px; color: #8D8D8D;">What I bring</p>
+    <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+      <sc-for list="{{ tools }}" as="tool" hint-placeholder-count="14">
+        <span style="display: flex; align-items: center; height: 40px; padding: 0 18px; border-radius: 100px; background: #F6F6F6; font-size: 14.5px; font-weight: 500; letter-spacing: -0.1px; color: #171717;">{{ tool }}</span>
+      </sc-for>
+    </div>
+  </section>
+
+</div>
+
+<footer style="position: relative; width: 100%; margin-top: 112px; overflow: hidden; user-select: none;">
+  <div style="max-width: 1030px; margin: 0 auto; padding: 0 32px 10px; display: flex; align-items: baseline; gap: 12px;">
+    <h2 style="margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -0.7px;">My stack</h2>
+    <span style="font-family: 'Caveat', cursive; font-size: 21px; color: #8D8D8D;">drag them around</span>
+  </div>
+  <canvas ref="{{ pgRef }}" style="display: block; width: 100%; height: 320px; touch-action: none; border-bottom: 1px solid #ECECEC;"></canvas>
+  <div style="display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 22px 24px 44px;">
+    <div style="display: flex; align-items: center; gap: 20px; font-size: 13px; color: #8D8D8D;">
+      <span style="display: flex; align-items: center; gap: 8px;"><span style="width: 26px; height: 16px; border-radius: 100px; background: #E4DCFB;"></span>Filled come to you</span>
+      <span style="display: flex; align-items: center; gap: 8px;"><span style="width: 26px; height: 16px; border-radius: 100px; background: #fff; border: 2px solid #E4DCFB;"></span>Outlined dodge away</span>
+    </div>
+    <p style="margin: 0; font-size: 14px; color: #8D8D8D; text-align: center;">Designed and built by Rohan Sharma. <span style="font-family: 'Caveat', cursive; font-size: 19px;">Push the pile around.</span></p>
+  </div>
+</footer>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;clickSound&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;},&quot;showAnnotations&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;},&quot;galleryCardWidth&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:432,&quot;min&quot;:220,&quot;max&quot;:540,&quot;step&quot;:4,&quot;unit&quot;:&quot;px&quot;,&quot;tsType&quot;:&quot;number&quot;}}">
+const FEATURED = [
+  {
+    slotId: "feat-zone", slotHint: "Drop the Zone dashboard / gameplay screen", href: "Zone%20Case%20Study.dc.html",
+    bleed: true, bg: "assets/zone-bg.webp", shot: "assets/zone-shot.webp", shotPos: "bottom right", tint: "#E8EEF6", kicker: "Zone · Web3 gaming",
+    titleA: "Scaled Zone to ", metric: "600K+", titleB: " players and 21M transactions",
+    context: "End-to-end experience for a hypercasual Web3 platform that became a leading app on the Algorand blockchain. Engagement up 25% in six months."
+  },
+  {
+    slotId: "feat-wbl", slotHint: "Drop the WBL tournament dashboard", href: "WBL%20Case%20Study.dc.html",
+    bleed: true, bg: "assets/wbl-bg.webp", shot: "assets/wbl-shot.webp", shotPos: "bottom center", tint: "#F1EDE7", kicker: "World Bowling League · Tournament ops",
+    titleA: "Cut league setup time by ", metric: "30%", titleB: "",
+    context: "Redesigned the tournament management system organisers use to run bowling leagues end to end, turning a tangle of forms into an intuitive stepped flow."
+  }
+];
+
+const STUDIES = [
+  { href: "ExamArena%20Case%20Study.dc.html", slotId: "cs-exam", src: "assets/examarena-bg.webp", shot: "assets/examarena-shot.webp", shotTop: "8%", shotSide: "6%", shotBottom: "8%", tint: "#EDEEF6", kicker: "ExamArena · EdTech",
+    title: "A photographed syllabus becomes a study plan",
+    context: "Capture, schedule and focus mode across three flows, with rewards keeping students on the plan." },
+  { href: "Uniqlo%20UX%20Audit.dc.html", slotId: "cs-artha", src: "assets/uniqlo-bg.webp", shot: "assets/uniqlo-shot.webp", shotTop: "4%", shotSide: "2%", shotBottom: "-22%", tint: "#E9F1EC", kicker: "Uniqlo App · UX audit",
+    title: "Fashion app product page, UX audit",
+    context: "Reworked imagery, variant selection and the add-to-cart path so shoppers can judge fit and finish without leaving the page." }
+];
+
+const GALLERY = [
+  { name: "Zone", desc: "Landing page", file: "Zone Landing Page.png" },
+  { name: "AFK Elephants", desc: "Zone NFT landing page", file: "AFK Elephants - Zone NFT landing page.png" },
+  { name: "Bit Billionaire", desc: "Telegram game app", file: "Bit Billionaire 1 _ A telegram game app.png", mobile: true },
+  { name: "Griffex", desc: "Landing page", file: "Griffex Landing page.png" },
+  { name: "Project Artha", desc: "Stake page", file: "Project Artha stake page.png" },
+  { name: "Trybl", desc: "Telegram mini app", file: "Trybl telegram mini app.png", mobile: true },
+  { name: "Qume", desc: "Landing page", file: "Qume Landing page.png" },
+  { name: "Team Blue Rising", desc: "E1 electric boat racing team", file: "Team Blue Rising - E1 electric boat racing team co owned by Virat Kohli.png" },
+  { name: "WBL App", desc: "For players", file: "WBL App _ For players.png" },
+  { name: "Gamer Dojo", desc: "Events ecosystem", file: "Gamer Dojo.png" },
+  { name: "Griffex", desc: "Wallet screen", file: "Griffex Wallet screen.png" },
+  { name: "Bit Billionaire", desc: "Telegram game app", file: "BIt Billionaire 2 _ A telegram game app.png", mobile: true },
+  { name: "Project Artha", desc: "Decentralised lending protocol", file: "Project Artha_ A decentralised lending protocol.png" },
+  { name: "Trybl", desc: "AI powered operation platform", file: "Trybl _ AI powered operation platform.png" },
+  { name: "WBL", desc: "Watch app", file: "WBL Watch App.png", mobile: true },
+  { name: "Qume", desc: "Yield page", file: "Qume yield page.png" },
+  { name: "Trybl", desc: "AI powered Game GenAI", file: "Trybl _ Ai powered Game GenAI.png" },
+  { name: "WBL", desc: "App screen", file: "WBL app screen.png" }
+];
+
+function galCard(g) {
+  const url = "uploads/Design Gallery/" + g.file;
+  const img = g.mobile
+    ? "position:absolute;inset:0;background-repeat:no-repeat;background-image:url(\"" + url + "\");background-size:auto 112%;background-position:center;"
+    : "position:absolute;top:15%;left:14%;right:-7%;bottom:-9%;background-repeat:no-repeat;background-image:url(\"" + url + "\");background-size:cover;background-position:top left;border-radius:10px;box-shadow:0 22px 55px rgba(0,0,0,.16);";
+  return {
+    name: g.name,
+    desc: g.desc,
+    cls: g.mobile ? "gc-mob" : "gc-web",
+    box: "position:relative;aspect-ratio:1.3323 / 1;border-radius:16px;overflow:hidden;background:#ECEBE8;",
+    img: img
+  };
+}
+
+const ROLES = [
+  { company: "LeagueSportsCo", position: "Design Lead", dates: "FEB 2021 — PRESENT", blurb: "Lead designer across a suite of gaming and sports products — Zone, WBL and Trybl. Owned research, flows, UI and motion end to end, shipping apps that scaled to 600K+ users and 21M transactions." },
+  { company: "Qume", position: "UI/UX Designer", dates: "MAR 2020 — FEB 2021", blurb: "Designed the crypto exchange and structured-yield platform: landing, buy/sell flows and the dual-currency yield dashboard. Turned dense trading data into clear, confident interfaces." },
+  { company: "Griffex", position: "UI/UX Designer", dates: "JUN 2019 — FEB 2020", blurb: "Built the exchange landing page and wallet experience from the ground up — buy-in-three-steps onboarding, portfolio balances and a rewards system, keeping a friendly, approachable tone." },
+  { company: "Brainplay", position: "UI/UX Intern", dates: "DEC 2018 — MAR 2019", blurb: "First design role. Supported product screens and design-system work, learned to ship to real users, and set the foundation for a UX-plus-visual-plus-technical way of working." }
+];
+
+const ACHIEVEMENTS = [
+  { value: "600K+", label: "Unique users on Zone, with 21M transactions" },
+  { value: "30%", label: "Faster league creation after workflow redesign" },
+  { value: "20–30%", label: "Higher signup conversion from a simpler onboarding" },
+  { value: "15–20%", label: "Better retention through interaction design" }
+];
+
+const TAGS_A = ["Interface Clarity", "From Chaos to Clarity", "Interaction Design", "Insight Research"];
+const TAGS_B = ["AI-Led Experiences", "Motion & Micro-interaction", "Design to Code", "Product Thinking", "Usability Testing", "Storytelling"];
+
+const TOOLS = ["Figma", "Adobe XD", "Sketch", "Photoshop", "Illustrator", "Invision", "Zeplin", "Lottie", "Jitter", "HTML", "CSS", "JavaScript", "React", "Node"];
+
+const SKILLS = TOOLS;
+
+const STACK = [
+  { name: "Figma", slug: "figma" },
+  { name: "Framer", slug: "framer" },
+  { name: "HTML", slug: "html5" },
+  { name: "CSS", slug: "css3" },
+  { name: "JavaScript", slug: "javascript" },
+  { name: "Claude", slug: "claude" },
+  { name: "Codex", slug: "openai" },
+  { name: "ChatGPT", slug: "openai" },
+  { name: "Higgsfield", slug: "" },
+  { name: "Lovable", slug: "lovable" },
+  { name: "Mobbin", slug: "" },
+  { name: "Photoshop", slug: "adobephotoshop" },
+  { name: "Illustrator", slug: "adobeillustrator" },
+  { name: "LottieFiles", slug: "lottiefiles" },
+  { name: "Jitter", slug: "" },
+  { name: "GitHub", slug: "github" },
+  { name: "Vercel", slug: "vercel" },
+];
+
+class Component extends DCLogic {
+  state = { mail: "Copy email", nav: 0, hover: -1, openRole: 0, mobileNavOpen: false };
+  track = React.createRef();
+  track2 = React.createRef();
+  mail = React.createRef();
+  pg = React.createRef();
+  grid = React.createRef();
+  cur = React.createRef();
+
+  initCursor() {
+    const el = this.cur.current;
+    if (!el || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) { if (el) el.style.display = "none"; return; }
+    document.documentElement.classList.add("has-cur");
+    const label = el.querySelector(".cur-label");
+    let x = window.innerWidth / 2, y = window.innerHeight / 2, tx = x, ty = y, seen = false;
+    this.curMove = (e) => { tx = e.clientX; ty = e.clientY; if (!seen) { x = tx; y = ty; seen = true; } el.style.opacity = "1"; };
+    this.curLeave = () => { el.style.opacity = "0"; };
+    this.curOver = (e) => {
+      const t = e.target.closest && e.target.closest("[data-cursor]");
+      if (t) { label.textContent = t.getAttribute("data-cursor"); el.classList.add("cur-on"); }
+      else { el.classList.remove("cur-on"); }
+    };
+    const loop = () => { x += (tx - x) * 0.3; y += (ty - y) * 0.3; el.style.transform = "translate(" + x + "px," + y + "px)"; this.curRaf = requestAnimationFrame(loop); };
+    window.addEventListener("pointermove", this.curMove, { passive: true });
+    window.addEventListener("pointerover", this.curOver, { passive: true });
+    document.addEventListener("mouseleave", this.curLeave);
+    loop();
+  }
+
+  // ---- prism grid: 24px modular grid, cell lights under the cursor and fades out ----
+  initGrid() {
+    const BOX = 24, FADE = 900;
+    const PALETTE = ["#FBC7D7", "#FFD9E4", "#F7C9E8", "#B6F9CE", "#D2FBE3", "#C6F3EE", "#E4DCFB", "#EFE7FD", "#FFE3BC"];
+    this.cells = [];
+    let gw = 0, gh = 0, ctx = null, dpr = 1;
+
+    const fit = () => {
+      const c = this.grid.current;
+      if (!c) return false;
+      const r = c.getBoundingClientRect();
+      if (!r.width || !r.height) return false;
+      if (r.width !== gw || r.height !== gh || ctx === null) {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        c.width = Math.round(r.width * dpr);
+        c.height = Math.round(r.height * dpr);
+        ctx = c.getContext("2d");
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        gw = r.width; gh = r.height;
+      }
+      return true;
+    };
+
+    this.gridMove = (e) => {
+      const c = this.grid.current;
+      if (!c || !gw) return;
+      const r = c.getBoundingClientRect();
+      const x = e.clientX - r.left, y = e.clientY - r.top;
+      if (x < 0 || y < 0 || x > r.width || y > r.height) return;
+      const col = Math.floor(x / BOX), row = Math.floor(y / BOX);
+      const last = this.cells[this.cells.length - 1];
+      if (last && last.row === row && last.col === col && last.t === 0) return;
+      this.cells.push({ row: row, col: col, color: PALETTE[(Math.random() * PALETTE.length) | 0], t: 0, born: performance.now() });
+      if (this.cells.length > 90) this.cells.shift();
+    };
+    window.addEventListener("pointermove", this.gridMove, { passive: true });
+
+    const draw = () => {
+      this.gridRaf = requestAnimationFrame(draw);
+      if (!fit()) return;
+      const now = performance.now();
+      ctx.clearRect(0, 0, gw, gh);
+
+      ctx.globalAlpha = 1;
+      for (let i = this.cells.length - 1; i >= 0; i--) {
+        const cell = this.cells[i];
+        const k = 1 - (now - cell.born) / FADE;
+        if (k <= 0) { this.cells.splice(i, 1); continue; }
+        ctx.globalAlpha = k * 0.7;
+        ctx.fillStyle = cell.color;
+        ctx.fillRect(cell.col * BOX, cell.row * BOX, BOX, BOX);
+      }
+
+      ctx.globalAlpha = 1;
+      ctx.strokeStyle = "rgba(207,207,207,0.42)";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      for (let x = 0.5; x < gw; x += BOX) { ctx.moveTo(x, 0); ctx.lineTo(x, gh); }
+      for (let y = 0.5; y < gh; y += BOX) { ctx.moveTo(0, y); ctx.lineTo(gw, y); }
+      ctx.stroke();
+    };
+    draw();
+  }
+
+  ico(i) {
+    const on = this.state.hover === i && this.state.nav !== i;
+    return "display:flex;align-items:center;overflow:hidden;transition:width .22s ease,opacity .22s ease;width:" + (on ? "15px" : "0px") + ";opacity:" + (on ? "1" : "0") + ";";
+  }
+
+  // ---- gravity pills: capsule colliders + impulse solver (ported from the old portfolio) ----
+  initPills() {
+    this.bodies = [];
+    this.pgLive = false;
+    this.grab = null;
+    this.pw = 0; this.ph = 0;
+
+    const frame = () => {
+      this.pgRaf = requestAnimationFrame(frame);
+      const c = this.pg.current;
+      if (!c || !c.isConnected) return;
+      try {
+        const r = c.getBoundingClientRect();
+        if (!r.width || !r.height) return;
+        if (r.width !== this.pw || r.height !== this.ph || c !== this.pgNode) {
+          const before = this.pw;
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          c.width = Math.round(r.width * dpr);
+          c.height = Math.round(r.height * dpr);
+          this.pgx = c.getContext("2d");
+          this.pgx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          this.pw = r.width; this.ph = r.height;
+          this.pgNode = c;
+          if (before && this.bodies.length) this.bodies.forEach(b => { b.x = Math.min(b.x * (this.pw / before), this.pw - 30); b.asleep = false; });
+        }
+        if (!this.pgLive) {
+          const vh = window.innerHeight || 800;
+          if (r.top < vh * 0.92) {
+            this.pgLive = true;
+            this.buildBodies();
+            this.lastScrollY = window.scrollY;
+          } else return;
+        }
+        const sy = window.scrollY;
+        if (this.lastScrollY != null) this.scrollKick = (this.scrollKick || 0) + (sy - this.lastScrollY);
+        this.lastScrollY = sy;
+        this.pgStep(0.5);
+        this.pgStep(0.5);
+        this.pgDraw();
+      } catch (err) { console.error("pills", err); cancelAnimationFrame(this.pgRaf); }
+    };
+    frame();
+
+    const at = (e) => {
+      const c = this.pg.current;
+      if (!c) return null;
+      const r = c.getBoundingClientRect();
+      const p = { x: e.clientX - r.left, y: e.clientY - r.top };
+      return (p.x < 0 || p.y < 0 || p.x > r.width || p.y > r.height) ? null : p;
+    };
+    this.pgDown = (e) => {
+      const p = at(e);
+      if (!p) return;
+      for (let i = this.bodies.length - 1; i >= 0; i--) {
+        const b = this.bodies[i];
+        for (const s of this.subs(b)) {
+          if (Math.hypot(p.x - s.x, p.y - s.y) < s.r + 5) {
+            b.sleep = 0; b.asleep = false;
+            const ca = Math.cos(-b.a), sa = Math.sin(-b.a);
+            const dx = p.x - b.x, dy = p.y - b.y;
+            this.grab = { b: b, ox: dx * ca - dy * sa, oy: dx * sa + dy * ca };
+            this.ptr = p;
+            e.preventDefault();
+            return;
+          }
+        }
+      }
+    };
+    this.pgMove = (e) => {
+      const c = this.pg.current; if (!c) return;
+      const r = c.getBoundingClientRect();
+      const p = { x: e.clientX - r.left, y: e.clientY - r.top };
+      if (this.grab) this.ptr = p;
+      this.hoverP = (p.x > -60 && p.y > -60 && p.x < r.width + 60 && p.y < r.height + 60) ? p : null;
+    };
+    this.pgUp = () => { this.grab = null; };
+    window.addEventListener("pointerdown", this.pgDown);
+    window.addEventListener("pointermove", this.pgMove, { passive: true });
+    window.addEventListener("pointerup", this.pgUp);
+    window.addEventListener("pointercancel", this.pgUp);
+  }
+
+  buildBodies() {
+    const defs = [];
+    const COLORS = ["#FBC7D7", "#F7C9E8", "#B6F9CE", "#C6F3EE", "#E4DCFB", "#FFE3BC", "#FFD9E4", "#D2FBE3", "#EFE7FD"];
+    let k = 0;
+    STACK.forEach((t) => {
+      defs.push({ label: t.name, w: 30 + t.name.length * 8.2, h: 42, attract: k % 2 === 0, color: COLORS[k % COLORS.length], icon: false }); k++;
+      defs.push({ def: t, letter: t.name[0], w: 46, h: 46, attract: k % 2 === 0, color: COLORS[k % COLORS.length], icon: true }); k++;
+    });
+    for (let i = defs.length - 1; i > 0; i--) { const j = (Math.random() * (i + 1)) | 0; const t = defs[i]; defs[i] = defs[j]; defs[j] = t; }
+    this.bodies = defs.map((d, i) => {
+      const m = (d.w * d.h) / 6400;
+      return Object.assign({}, d, {
+        x: 80 + Math.random() * Math.max(60, this.pw - 200),
+        y: -60 - Math.random() * 220 - i * 14,
+        vx: (Math.random() - 0.5) * 1.2, vy: 0,
+        a: (Math.random() - 0.5) * 0.8, av: (Math.random() - 0.5) * 0.05,
+        m: m, im: 1 / m, ii: 1 / (m * (d.w * d.w + d.h * d.h) / 12),
+        sleep: 0, asleep: false
+      });
+    });
+    STACK.forEach((t) => this.loadIcon(t));
+  }
+
+  loadIcon(t) {
+    if (!t.slug || t.img || t._tried) return;
+    t._tried = true;
+    fetch("https://cdn.simpleicons.org/" + t.slug)
+      .then((r) => r.ok ? r.text() : Promise.reject())
+      .then((svg) => {
+        if (!/\bwidth=/.test(svg)) svg = svg.replace("<svg", '<svg width="40" height="40"');
+        const img = new Image();
+        img.onload = () => { t.img = img; };
+        img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+      })
+      .catch(() => {});
+  }
+
+  subs(b) {
+    const ca = Math.cos(b.a), sa = Math.sin(b.a);
+    const out = [];
+    const push = (ox, oy, r) => out.push({ x: b.x + ox * ca - oy * sa, y: b.y + ox * sa + oy * ca, r: r });
+    const r = b.h * 0.5, span = (b.w - r * 2) / 2;
+    const n = Math.max(2, Math.ceil((span * 2) / (r * 0.7)) + 1);
+    for (let i = 0; i < n; i++) push(-span + (span * 2 * i) / (n - 1), 0, r);
+    return out;
+  }
+
+  pgStep(h) {
+    const bs = this.bodies; if (!bs || !bs.length) return;
+    const G = 0.032, REST = 0.12, FRIC = 0.5;
+    h = h || 1;
+
+    if (this.grab && this.ptr) {
+      const g = this.grab, b = g.b;
+      const ca = Math.cos(b.a), sa = Math.sin(b.a);
+      const wx = b.x + g.ox * ca - g.oy * sa, wy = b.y + g.ox * sa + g.oy * ca;
+      const fx = (this.ptr.x - wx) * 0.11, fy = (this.ptr.y - wy) * 0.11;
+      b.vx = b.vx * 0.66 + fx; b.vy = b.vy * 0.66 + fy;
+      b.av = b.av * 0.74 + ((wx - b.x) * fy - (wy - b.y) * fx) * b.ii * 0.6;
+      b.asleep = false; b.sleep = 0;
+    }
+
+    if (this.scrollKick) {
+      const k = Math.max(-70, Math.min(70, this.scrollKick)) * 0.03 * h;
+      for (const b of bs) { b.vy += k; b.av += (Math.random() - 0.5) * Math.abs(k) * 0.004; b.asleep = false; b.sleep = 0; }
+      this.scrollKick *= 0.5;
+      if (Math.abs(this.scrollKick) < 0.4) this.scrollKick = 0;
+    }
+
+    const hp = this.hoverP;
+    if (hp && !this.grab) {
+      const R = 116;
+      for (const b of bs) {
+        const dx = b.x - hp.x, dy = b.y - hp.y;
+        const d = Math.hypot(dx, dy);
+        if (d > R || d < 0.001) continue;
+        const f = (1 - d / R) * 0.34 * h * (b.attract ? -0.9 : 1);
+        b.vx += (dx / d) * f; b.vy += (dy / d) * f;
+        b.av += (dx / d) * f * 0.012;
+        b.asleep = false; b.sleep = 0;
+      }
+    }
+
+    for (const b of bs) {
+      if (b.asleep && b !== (this.grab && this.grab.b)) continue;
+      b.vy += G * h;
+      const damp = Math.pow(0.986, h);
+      b.vx *= damp; b.vy *= damp; b.av *= Math.pow(0.96, h);
+      const sp = Math.hypot(b.vx, b.vy);
+      if (sp > 2.4) { b.vx = (b.vx / sp) * 2.4; b.vy = (b.vy / sp) * 2.4; }
+      b.av = Math.max(-0.12, Math.min(0.12, b.av));
+      b.x += b.vx * h; b.y += b.vy * h; b.a += b.av * h;
+    }
+
+    const wake = (b, j) => { if (j > 0.9) { b.asleep = false; b.sleep = 0; } };
+
+    for (let pass = 0; pass < 4; pass++) {
+      for (const b of bs) {
+        if (b.asleep) continue;
+        for (const s of this.subs(b)) {
+          const hit = (nx, ny, pen) => {
+            if (pen <= 0) return;
+            b.x += nx * pen * 0.8; b.y += ny * pen * 0.8;
+            const rx = s.x - b.x, ry = s.y - b.y;
+            const vpx = b.vx - b.av * ry, vpy = b.vy + b.av * rx;
+            const vn = vpx * nx + vpy * ny;
+            if (vn > 0) return;
+            const rn = rx * ny - ry * nx;
+            const jn = -(1 + REST) * vn / (b.im + rn * rn * b.ii);
+            b.vx += jn * nx * b.im; b.vy += jn * ny * b.im; b.av += rn * jn * b.ii;
+            const tx = -ny, ty = nx;
+            let vt = (b.vx - b.av * ry) * tx + (b.vy + b.av * rx) * ty;
+            const rt = rx * ty - ry * tx;
+            let jt = -vt / (b.im + rt * rt * b.ii);
+            const max = jn * FRIC;
+            jt = Math.max(-max, Math.min(max, jt));
+            b.vx += jt * tx * b.im; b.vy += jt * ty * b.im; b.av += rt * jt * b.ii;
+          };
+          hit(0, -1, s.y + s.r - this.ph);
+          hit(1, 0, s.r - s.x);
+          hit(-1, 0, s.x + s.r - this.pw);
+        }
+      }
+      for (let i = 0; i < bs.length; i++) {
+        for (let k = i + 1; k < bs.length; k++) {
+          const A = bs[i], B = bs[k];
+          if (Math.abs(A.x - B.x) > 220 || Math.abs(A.y - B.y) > 160) continue;
+          const frozen = A.asleep && B.asleep;
+          if (frozen && pass > 0) continue;
+          for (const sa2 of this.subs(A)) for (const sb of this.subs(B)) {
+            let nx = sb.x - sa2.x, ny = sb.y - sa2.y;
+            let d = Math.hypot(nx, ny) || 0.001;
+            const pen = sa2.r + sb.r - d;
+            if (pen <= 0) continue;
+            nx /= d; ny /= d;
+            const tot = A.im + B.im;
+            A.x -= nx * pen * (A.im / tot) * 0.7; A.y -= ny * pen * (A.im / tot) * 0.7;
+            B.x += nx * pen * (B.im / tot) * 0.7; B.y += ny * pen * (B.im / tot) * 0.7;
+            if (pen > 0.8) { A.pen = true; B.pen = true; }
+            if (frozen) continue;
+            const rax = sa2.x - A.x, ray = sa2.y - A.y, rbx = sb.x - B.x, rby = sb.y - B.y;
+            const vx = (B.vx - B.av * rby) - (A.vx - A.av * ray);
+            const vy = (B.vy + B.av * rbx) - (A.vy + A.av * rax);
+            const vn = vx * nx + vy * ny;
+            if (vn > 0) continue;
+            const ran = rax * ny - ray * nx, rbn = rbx * ny - rby * nx;
+            const jn = -(1 + REST) * vn / (A.im + B.im + ran * ran * A.ii + rbn * rbn * B.ii);
+            A.vx -= jn * nx * A.im; A.vy -= jn * ny * A.im; A.av -= ran * jn * A.ii;
+            B.vx += jn * nx * B.im; B.vy += jn * ny * B.im; B.av += rbn * jn * B.ii;
+            const tx = -ny, ty = nx;
+            const vt = vx * tx + vy * ty;
+            const rat = rax * ty - ray * tx, rbt = rbx * ty - rby * tx;
+            let jt = -vt / (A.im + B.im + rat * rat * A.ii + rbt * rbt * B.ii);
+            const max = Math.abs(jn) * FRIC;
+            jt = Math.max(-max, Math.min(max, jt));
+            A.vx -= jt * tx * A.im; A.vy -= jt * ty * A.im; A.av -= rat * jt * A.ii;
+            B.vx += jt * tx * B.im; B.vy += jt * ty * B.im; B.av += rbt * jt * B.ii;
+            wake(A, Math.abs(jn)); wake(B, Math.abs(jn));
+          }
+        }
+      }
+    }
+
+    for (const b of bs) {
+      if (b.pen) { b.sleep = 0; b.pen = false; }
+      if (b.y > this.ph + 140 || b.x < -180 || b.x > this.pw + 180) {
+        b.x = 80 + Math.random() * Math.max(60, this.pw - 200);
+        b.y = -70; b.vx = 0; b.vy = 0; b.av = (Math.random() - 0.5) * 0.05; b.sleep = 0; b.asleep = false;
+      }
+      if (Math.hypot(b.vx, b.vy) < 0.14 && Math.abs(b.av) < 0.006) { if (++b.sleep > 55) { b.asleep = true; b.vx = b.vy = b.av = 0; } }
+      else b.sleep = 0;
+    }
+  }
+
+  pgDraw() {
+    const x = this.pgx; if (!x) return;
+    x.clearRect(0, 0, this.pw, this.ph);
+    for (const b of this.bodies) {
+      x.save();
+      x.translate(b.x, b.y); x.rotate(b.a);
+      if (b.icon) {
+        x.fillStyle = b.attract ? b.color : "#FFFFFF";
+        x.strokeStyle = b.attract ? "transparent" : b.color; x.lineWidth = 2;
+        x.beginPath(); x.arc(0, 0, b.w / 2, 0, Math.PI * 2); x.fill();
+        if (!b.attract) x.stroke();
+        if (b.def && b.def.img) {
+          const s = 24; x.drawImage(b.def.img, -s / 2, -s / 2, s, s);
+        } else {
+          x.fillStyle = "#171717";
+          x.font = "600 18px Onest, sans-serif";
+          x.textAlign = "center"; x.textBaseline = "middle";
+          x.fillText(b.letter, 0, 1);
+        }
+      } else {
+        x.fillStyle = b.attract ? b.color : "#FFFFFF";
+        x.strokeStyle = b.attract ? "transparent" : b.color;
+        x.lineWidth = 2;
+        x.beginPath(); x.roundRect(-b.w / 2, -b.h / 2, b.w, b.h, b.h / 2); x.fill();
+        if (!b.attract) x.stroke();
+        x.fillStyle = "#171717";
+        x.font = "500 15px Onest, sans-serif";
+        x.textAlign = "center"; x.textBaseline = "middle";
+        x.fillText(b.label, 0, 1);
+      }
+      x.restore();
+    }
+  }
+
+  componentDidMount() {
+    this.initGrid();
+    this.initPills();
+    this.initMarquee();
+    this.initTilt();
+    this.initCursor();
+    this.sections = ["work", "gallery", "about"];
+    this.onScroll = () => {
+      const y = window.scrollY + window.innerHeight * 0.35;
+      let n = 0;
+      this.sections.forEach((id, i) => {
+        const el = document.getElementById(id);
+        if (el && el.offsetTop <= y) n = i;
+      });
+      if (n !== this.state.nav) this.setState({ nav: n });
+    };
+    window.addEventListener("scroll", this.onScroll, { passive: true });
+
+    this.io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          e.target.classList.add("in");
+          e.target.querySelectorAll("[data-count]").forEach((c) => this.countUp(c));
+          this.io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.15, rootMargin: "0px 0px -8% 0px" });
+    this.scan = () => {
+      const vh = window.innerHeight || 800;
+      document.querySelectorAll("[data-reveal]:not(.in), [data-scribble]:not(.in)").forEach((el) => {
+        this.io.observe(el);
+        const r = el.getBoundingClientRect();
+        if (r.top < vh * 0.96 && r.bottom > 0) {
+          el.classList.add("in");
+          el.querySelectorAll("[data-count]").forEach((c) => this.countUp(c));
+        }
+      });
+    };
+    this.scan();
+    this.scanTimer = setInterval(this.scan, 400);
+    window.addEventListener("scroll", this.scan, { passive: true });
+    // reveal is opt-in: content is visible unless we can actually run the transition
+    this.syncAnim = () => {
+      const ok = !document.hidden && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      document.documentElement.classList.toggle("anim-on", ok);
+      if (!ok) this.scan();
+    };
+    this.syncAnim();
+    document.addEventListener("visibilitychange", this.syncAnim);
+  }
+
+  componentWillUnmount() {
+    if (this.curRaf) cancelAnimationFrame(this.curRaf);
+    if (this.curMove) window.removeEventListener("pointermove", this.curMove);
+    if (this.curOver) window.removeEventListener("pointerover", this.curOver);
+    if (this.curLeave) document.removeEventListener("mouseleave", this.curLeave);
+    document.documentElement.classList.remove("has-cur");
+    if (this.io) this.io.disconnect();
+    if (this._marqueeRaf) cancelAnimationFrame(this._marqueeRaf);
+    clearInterval(this.scanTimer);
+    window.removeEventListener("scroll", this.onScroll);
+    window.removeEventListener("scroll", this.scan);
+    document.removeEventListener("visibilitychange", this.syncAnim);
+    if (this.pgRaf) cancelAnimationFrame(this.pgRaf);
+    if (this.gridRaf) cancelAnimationFrame(this.gridRaf);
+    window.removeEventListener("pointermove", this.gridMove);
+    window.removeEventListener("pointerdown", this.pgDown);
+    window.removeEventListener("pointermove", this.pgMove);
+    window.removeEventListener("pointerup", this.pgUp);
+    window.removeEventListener("pointercancel", this.pgUp);
+  }
+
+  marqueeHovered = false;
+  marqueeHovered2 = false;
+  marqueeX = 0;
+  marqueeX2 = 0;
+
+  initTilt() {
+    requestAnimationFrame(() => {
+      document.querySelectorAll('.feat-card').forEach(card => {
+        const tilt = card.querySelector('.feat-tilt');
+        const shot = card.querySelector('.feat-shot');
+        if (!tilt) return;
+        const MAX = 8;
+        card.addEventListener('mousemove', e => {
+          const r = card.getBoundingClientRect();
+          const px = (e.clientX - r.left) / r.width - 0.5;
+          const py = (e.clientY - r.top) / r.height - 0.5;
+          tilt.style.transform = 'rotateX(' + (-py * MAX).toFixed(2) + 'deg) rotateY(' + (px * MAX).toFixed(2) + 'deg)';
+          if (shot) shot.style.transform = 'scale(1.03)';
+        });
+        card.addEventListener('mouseleave', () => { tilt.style.transform = ''; if (shot) shot.style.transform = ''; });
+      });
+    });
+  }
+
+  initMarquee() {
+    const SPEED = 0.14; // px per ms baseline
+    let last = null;
+    const halfWidth = () => {
+      const t2 = this.track2.current;
+      return t2 ? t2.scrollWidth / 2 : 0;
+    };
+    // start second row offset so it isn't in lockstep with the first
+    this.marqueeX2 = -1;
+    const step = (t) => {
+      const track = this.track.current;
+      const track2 = this.track2.current;
+      if (last === null) last = t;
+      const dt = Math.min(t - last, 48);
+      last = t;
+      if (track) {
+        const factor = this.marqueeHovered ? 0.5 : 1;
+        this.marqueeX -= SPEED * factor * dt;
+        const setWidth = track.scrollWidth / 2;
+        if (setWidth > 0 && Math.abs(this.marqueeX) >= setWidth) this.marqueeX += setWidth;
+        track.style.transform = "translateX(" + this.marqueeX + "px)";
+      }
+      if (track2) {
+        const factor2 = this.marqueeHovered2 ? 0.5 : 1;
+        this.marqueeX2 += SPEED * factor2 * dt;
+        const setWidth2 = halfWidth();
+        if (setWidth2 > 0 && this.marqueeX2 >= 0) this.marqueeX2 -= setWidth2;
+        track2.style.transform = "translateX(" + this.marqueeX2 + "px)";
+      }
+      this._marqueeRaf = requestAnimationFrame(step);
+    };
+    this._marqueeRaf = requestAnimationFrame(step);
+  }
+
+  toggleMobileNav = () => this.setState(s => ({ mobileNavOpen: !s.mobileNavOpen }));
+  closeMobileNav = () => this.setState({ mobileNavOpen: false });
+
+  countUp = (el) => {
+    if (el.dataset.counted) return;
+    el.dataset.counted = "1";
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const text = el.textContent;
+    const m = text.match(/^([\d.,]+)(.*)$/);
+    if (!m) return;
+    const target = parseFloat(m[1].replace(/,/g, ""));
+    if (!isFinite(target)) return;
+    const suffix = m[2];
+    const decimals = (m[1].split(".")[1] || "").length;
+    const dur = 900;
+    const t0 = performance.now();
+    const step = (t) => {
+      const p = Math.min((t - t0) / dur, 1);
+      const eased = 1 - Math.pow(1 - p, 3);
+      const val = target * eased;
+      el.textContent = (decimals ? val.toFixed(decimals) : Math.round(val).toLocaleString("en-US")) + suffix;
+      if (p < 1) requestAnimationFrame(step); else el.textContent = text;
+    };
+    requestAnimationFrame(step);
+  };
+
+  copyEmail = () => {
+    const addr = "rhnsh26@gmail.com";
+    try { navigator.clipboard.writeText(addr); } catch (e) {}
+    this.setState({ mail: "Copied" });
+    clearTimeout(this.mailTimer);
+    this.mailTimer = setTimeout(() => this.setState({ mail: "Copy email" }), 1600);
+  };
+
+  renderVals() {
+    const w = this.props.galleryCardWidth || 473;
+    return {
+      clickSound: this.props.clickSound !== false,
+      cardW: "clamp(264px, 32.4vw, " + w + "px)",
+      annotationStyle: "position: relative; display: " + (this.props.showAnnotations === false ? "none" : "flex") + "; align-items: center; gap: 4px; margin-left: 10px;",
+      featured: FEATURED.map(f => Object.assign({}, f, {
+        src: f.src || "",
+        bleed: !!f.bleed,
+        bg: "position: absolute; inset: 0; background-image: url('" + (f.bg || "") + "'); background-size: cover; background-position: center;",
+        shotFrame: f.shot ? "position:absolute;left:0;right:0;bottom:0;height:82%;" : "display:none;",
+        shot: f.shot
+          ? "position: absolute; inset: 0; background-image: url('" + f.shot + "'); background-size: contain; background-repeat: no-repeat; background-position: " + (f.shotPos || "bottom center") + ";"
+          : "display: none;",
+        needsSlot: !f.bleed,
+        slotRadius: f.bleed ? 18 : 12,
+        frame: f.bleed
+          ? "position: relative; border-radius: 18px; overflow: hidden;"
+          : "position: relative; padding: 48px 48px 0; background: " + f.tint + "; border-radius: 18px 18px 0 0; overflow: hidden;",
+        inner: f.bleed
+          ? "position: relative; border-radius: 18px; overflow: hidden;"
+          : "position: relative; border-radius: 12px 12px 0 0; overflow: hidden; box-shadow: 0 30px 60px -24px rgba(0,0,0,.35);"
+      })),
+      studies: STUDIES.map(s => ({ ...s, needsSlot: !s.src, hasImg: !!s.src,
+        shot: s.shot
+          ? "position:absolute;top:" + (s.shotTop || "8%") + ";left:" + (s.shotSide || "6%") + ";right:" + (s.shotSide || "6%") + ";bottom:" + (s.shotBottom || "-20%") + ";background-image:url('" + s.shot + "');background-size:contain;background-repeat:no-repeat;background-position:top center;"
+          : "display:none;",
+        frame: s.src
+          ? "position:relative;border-radius:14px;overflow:hidden;background:" + s.tint + ";"
+          : "position:relative;padding:20px 20px 0;background:" + s.tint + ";border-radius:14px 14px 0 0;overflow:hidden;",
+        inner: s.src
+          ? "position:relative;aspect-ratio:4 / 3;overflow:hidden;"
+          : "position:relative;aspect-ratio:4 / 3;border-radius:10px 10px 0 0;overflow:hidden;",
+        bg: "position:absolute;inset:0;background-image:url('" + s.src + "');background-size:cover;background-position:center;" })),
+      galleryDoubled: (() => { const r = GALLERY.slice(0, 9); return r.concat(r).map(galCard); })(),
+      galleryDoubled2: (() => { const r = GALLERY.slice(9); return r.concat(r).map(galCard); })(),
+      roles: ROLES.map((r, i) => {
+        const open = this.state.openRole === i;
+        return Object.assign({}, r, {
+          onToggle: () => this.setState(s => ({ openRole: s.openRole === i ? -1 : i })),
+          arrow: "transition:transform .3s ease;transform:rotate(" + (open ? "180deg" : "0deg") + ");flex-shrink:0;",
+          body: "display:grid;grid-template-rows:" + (open ? "1fr" : "0fr") + ";transition:grid-template-rows .34s ease;overflow:hidden;"
+        });
+      }),
+      achievements: ACHIEVEMENTS,
+      tools: TAGS_A.concat(TAGS_B),
+      pgRef: this.pg,
+      gridRef: this.grid,
+      chipStyle: "position:absolute;top:5px;left:5px;width:104px;height:38px;border-radius:100px;background:#fff;box-shadow:0 1px 3px rgba(23,23,23,.09);transition:transform .34s cubic-bezier(.22,1,.36,1);transform:translateX(" + this.state.nav * 104 + "px);",
+      ico0: this.ico(0), ico1: this.ico(1), ico2: this.ico(2),
+      onNav0: () => this.setState({ hover: 0 }),
+      onNav1: () => this.setState({ hover: 1 }),
+      onNav2: () => this.setState({ hover: 2 }),
+      onNavOut: () => this.setState({ hover: -1 }),
+      mobileNavBtnClass: "mnav-btn" + (this.state.mobileNavOpen ? " open" : ""),
+      mobileNavAriaLabel: this.state.mobileNavOpen ? "Close menu" : "Open menu",
+      mobileNavExpanded: this.state.mobileNavOpen ? "true" : "false",
+      mobileNavPanelClass: "mnav-panel" + (this.state.mobileNavOpen ? " open" : ""),
+      toggleMobileNav: this.toggleMobileNav,
+      closeMobileNav: this.closeMobileNav,
+      mailLabel: this.state.mail,
+      mailBtnClass: this.state.mail === "Copied" ? "mail-pulse" : "",
+      mailRef: this.mail,
+      copyEmail: this.copyEmail,
+      trackRef: this.track,
+      curRef: this.cur,
+      track2Ref: this.track2,
+      marqueeEnter: () => { this.marqueeHovered = true; },
+      marqueeLeave: () => { this.marqueeHovered = false; },
+      marquee2Enter: () => { this.marqueeHovered2 = true; },
+      marquee2Leave: () => { this.marqueeHovered2 = false; }
+    };
+  }
+}
+
+</script>
+</body>
+</html>

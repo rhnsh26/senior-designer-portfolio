@@ -1,0 +1,20 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    { "source": "/", "destination": "/Rohan%20Sharma%20Portfolio.dc.html" },
+    { "source": "/zone", "destination": "/Zone%20Case%20Study.dc.html" },
+    { "source": "/wbl", "destination": "/WBL%20Case%20Study.dc.html" },
+    { "source": "/examarena", "destination": "/ExamArena%20Case%20Study.dc.html" },
+    { "source": "/uniqlo", "destination": "/Uniqlo%20UX%20Audit.dc.html" }
+  ],
+  "headers": [
+    {
+      "source": "/assets/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+    },
+    {
+      "source": "/_ds/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+    }
+  ]
+}

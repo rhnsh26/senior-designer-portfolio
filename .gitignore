@@ -1,0 +1,14 @@
+# Source material. The live site loads the compressed copies in assets/,
+# so the raw multi-megabyte originals don't need to ship.
+# Exception: the portfolio's Design Gallery reads straight from uploads/.
+uploads/*
+!uploads/Design Gallery/
+!uploads/Design Gallery/**
+
+# Working files
+screenshots/
+scraps/
+.DS_Store
+Thumbs.db
+node_modules/
+.vercel

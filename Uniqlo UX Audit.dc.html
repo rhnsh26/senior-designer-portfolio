@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #FFFFFF; color: #171717; font-family: 'Onest', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  * { box-sizing: border-box; }
+  a { color: #171717; text-decoration: none; }
+  a:hover { color: #FF0011; }
+  ::selection { background: #171717; color: #fff; }
+  #dc-root, .sc-host { height: 100%; }
+  img { -webkit-user-drag: none; user-select: none; }
+</style>
+</helmet>
+
+<div style="position: fixed; inset: 0; background: #FFFFFF;">
+
+  <div ref="{{ vpRef }}" style="position: absolute; inset: 0; overflow: hidden; cursor: grab; touch-action: none; background-color: #FFFFFF; background-image: radial-gradient(#E4E4E4 1px, transparent 1px); background-size: 26px 26px;">
+    <div ref="{{ worldRef }}" style="{{ worldStyle }}">
+      <div style="display: flex; gap: 200px; align-items: flex-start; padding: 140px;">
+
+        <section ref="{{ sec1Ref }}" style="display: flex; flex-direction: column; gap: 40px;">
+          <div style="display: flex; align-items: baseline; gap: 18px;">
+            <h2 style="margin: 0; font-size: 64px; line-height: 1; font-weight: 500; letter-spacing: -3px; color: #171717;">Product page</h2>
+            <span style="padding: 8px 18px; border-radius: 100px; background: #171717; color: #fff; font-size: 22px; font-weight: 500;">Audit → Redesign</span>
+          </div>
+          <div style="display: flex; gap: 110px; align-items: flex-start;">
+            <div style="display: flex; flex-direction: column; gap: 20px;">
+              <div style="display: flex; align-items: center; gap: 14px;">
+                <span style="width: 14px; height: 14px; border-radius: 50%; background: #FF0011;"></span>
+                <p style="margin: 0; font-size: 30px; font-weight: 600; letter-spacing: -0.8px; color: #171717;">Before — UX audit</p>
+              </div>
+              <p style="margin: 0; max-width: 1100px; font-size: 21px; line-height: 1.5; color: #6E6E6E;">Heuristic pass on the live app. Issues tagged by principle — progressive disclosure, visual hierarchy, Hick's law, scarcity signals — and colour-coded by severity.</p>
+              <img src="assets/uniqlo/product-before-sm.webp" alt="Product page UX audit board with annotated issues" style="width: 1100px; height: auto; display: block; border: 1px solid #EDEDED;">
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 20px;">
+              <div style="display: flex; align-items: center; gap: 14px;">
+                <span style="width: 14px; height: 14px; border-radius: 50%; background: #17A34A;"></span>
+                <p style="margin: 0; font-size: 30px; font-weight: 600; letter-spacing: -0.8px; color: #171717;">After — solutions</p>
+              </div>
+              <p style="margin: 0; max-width: 1150px; font-size: 21px; line-height: 1.5; color: #6E6E6E;">Every red flag answered: sticky add-to-bag, price promoted under the title, stock levels exposed, trust cues beside the CTA, and a rebuilt size guide with an AI assist path.</p>
+              <img src="assets/uniqlo/product-after-sm.webp" alt="Product page redesign board with annotated solutions" style="width: 1150px; height: auto; display: block; border: 1px solid #EDEDED;">
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 20px;">
+              <div style="display: flex; align-items: center; gap: 14px;">
+                <span style="width: 14px; height: 14px; border-radius: 50%; background: #171717;"></span>
+                <p style="margin: 0; font-size: 30px; font-weight: 600; letter-spacing: -0.8px; color: #171717;">Final screen</p>
+              </div>
+              <p style="margin: 0; max-width: 330px; font-size: 21px; line-height: 1.5; color: #6E6E6E;">The full redesigned page, unannotated.</p>
+              <img src="assets/uniqlo/product-prototype.webp" alt="Complete redesigned Uniqlo product page" style="width: 330px; height: auto; display: block; border: 1px solid #EDEDED;">
+            </div>
+          </div>
+        </section>
+
+        <section ref="{{ sec2Ref }}" style="display: flex; flex-direction: column; gap: 40px;">
+          <div style="display: flex; align-items: baseline; gap: 18px;">
+            <h2 style="margin: 0; font-size: 64px; line-height: 1; font-weight: 500; letter-spacing: -3px; color: #171717;">Cart page</h2>
+            <span style="padding: 8px 18px; border-radius: 100px; background: #171717; color: #fff; font-size: 22px; font-weight: 500;">Audit → Redesign</span>
+          </div>
+          <div style="display: flex; gap: 110px; align-items: flex-start;">
+            <div style="display: flex; flex-direction: column; gap: 20px;">
+              <div style="display: flex; align-items: center; gap: 14px;">
+                <span style="width: 14px; height: 14px; border-radius: 50%; background: #FF0011;"></span>
+                <p style="margin: 0; font-size: 30px; font-weight: 600; letter-spacing: -0.8px; color: #171717;">Before — UX audit</p>
+              </div>
+              <p style="margin: 0; max-width: 900px; font-size: 21px; line-height: 1.5; color: #6E6E6E;">Four mid-impact findings: no per-item selection, size and colour locked after adding, voucher naming that hides the actual offer, and no trust or returns copy anywhere near checkout.</p>
+              <img src="assets/uniqlo/cart-before-sm.webp" alt="Cart page UX audit board with annotated issues" style="width: 900px; height: auto; display: block; border: 1px solid #EDEDED;">
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 20px;">
+              <div style="display: flex; align-items: center; gap: 14px;">
+                <span style="width: 14px; height: 14px; border-radius: 50%; background: #17A34A;"></span>
+                <p style="margin: 0; font-size: 30px; font-weight: 600; letter-spacing: -0.8px; color: #171717;">After — redesign</p>
+              </div>
+              <p style="margin: 0; max-width: 380px; font-size: 21px; line-height: 1.5; color: #6E6E6E;">Per-item checkboxes and Select all, editable size and colour inline, an itemised order summary, and trust cues stacked above a persistent checkout bar.</p>
+              <img src="assets/uniqlo/cart-after-sm.webp" alt="Redesigned Uniqlo cart page" style="width: 380px; height: auto; display: block; border: 1px solid #EDEDED;">
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 20px;">
+              <div style="display: flex; align-items: center; gap: 14px;">
+                <span style="width: 14px; height: 14px; border-radius: 50%; background: #17A34A;"></span>
+                <p style="margin: 0; font-size: 30px; font-weight: 600; letter-spacing: -0.8px; color: #171717;">After — apply coupon</p>
+              </div>
+              <p style="margin: 0; max-width: 380px; font-size: 21px; line-height: 1.5; color: #6E6E6E;">The offer is now the headline — "Flat Rs. 300 Off on min order value of Rs 4000" — with the code, expiry and a single Apply on one line.</p>
+              <img src="assets/uniqlo/cart-voucher-sm.webp" alt="Redesigned apply coupon sheet" style="width: 380px; height: auto; display: block; border: 1px solid #EDEDED;">
+            </div>
+          </div>
+        </section>
+
+        <section ref="{{ sec3Ref }}" style="display: flex; flex-direction: column; gap: 40px;">
+          <div style="display: flex; align-items: baseline; gap: 18px;">
+            <h2 style="margin: 0; font-size: 64px; line-height: 1; font-weight: 500; letter-spacing: -3px; color: #171717;">New concept</h2>
+            <span style="padding: 8px 18px; border-radius: 100px; background: #ECEEFF; color: #3B47B8; font-size: 22px; font-weight: 500;">Exploration</span>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 20px;">
+            <p style="margin: 0; font-size: 30px; font-weight: 600; letter-spacing: -0.8px; color: #171717;">Uniqlo AI — virtual try-on</p>
+            <p style="margin: 0; max-width: 780px; font-size: 21px; line-height: 1.5; color: #6E6E6E;">Scan once to get a recommended size, then try the full look on yourself. Sizes run down the left, colourways down the right, and the catalogue slides in from the bottom by category — so changing garment, colour and size never leaves the try-on view.</p>
+            <img src="assets/uniqlo/ai-concept-sm.webp" alt="Uniqlo AI virtual try-on concept screen" style="width: 780px; height: auto; display: block; border: 1px solid #EDEDED;">
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </div>
+
+  <div ref="{{ barRef }}" style="position: absolute; top: 0; left: 0; right: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 14px 16px; background: rgba(255,255,255,.86); backdrop-filter: blur(10px); border-bottom: 1px solid #ECECEC; pointer-events: auto;">
+    <a href="Rohan%20Sharma%20Portfolio.dc.html" style="display: flex; align-items: center; gap: 8px; height: 38px; padding: 0 14px; border-radius: 100px; font-size: 14px; font-weight: 500; color: #171717;" style-hover="background: #F1F1F1; color: #171717;">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="m12 19-7-7 7-7"></path></svg>
+      Back
+    </a>
+    <div style="width: 1px; height: 24px; background: #E6E6E6;"></div>
+    <p style="margin: 0; font-size: 15px; font-weight: 600; letter-spacing: -0.3px; color: #171717;">Uniqlo — UX audit</p>
+    <div style="display: flex; gap: 8px; margin-left: auto;">
+      <button onClick="{{ go1 }}" style="height: 38px; padding: 0 15px; border: 1px solid #E6E6E6; border-radius: 100px; background: #fff; font-family: inherit; font-size: 13.5px; font-weight: 500; color: #171717; cursor: pointer;" style-hover="border-color: #171717;">Product</button>
+      <button onClick="{{ go2 }}" style="height: 38px; padding: 0 15px; border: 1px solid #E6E6E6; border-radius: 100px; background: #fff; font-family: inherit; font-size: 13.5px; font-weight: 500; color: #171717; cursor: pointer;" style-hover="border-color: #171717;">Cart</button>
+      <button onClick="{{ go3 }}" style="height: 38px; padding: 0 15px; border: 1px solid #E6E6E6; border-radius: 100px; background: #fff; font-family: inherit; font-size: 13.5px; font-weight: 500; color: #171717; cursor: pointer;" style-hover="border-color: #171717;">Concept</button>
+    </div>
+  </div>
+
+  <div style="position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 4px; padding: 6px; border-radius: 100px; background: rgba(255,255,255,.92); backdrop-filter: blur(10px); border: 1px solid #E6E6E6; box-shadow: 0 8px 24px -12px rgba(0,0,0,.22);">
+    <button onClick="{{ zoomOut }}" aria-label="Zoom out" style="display: grid; place-items: center; width: 42px; height: 42px; border: none; border-radius: 50%; background: transparent; color: #171717; cursor: pointer;" style-hover="background: #F1F1F1;">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"></path></svg>
+    </button>
+    <span style="min-width: 62px; text-align: center; font-size: 13.5px; font-weight: 600; font-variant-numeric: tabular-nums; color: #171717;">{{ zoomLabel }}</span>
+    <button onClick="{{ zoomIn }}" aria-label="Zoom in" style="display: grid; place-items: center; width: 42px; height: 42px; border: none; border-radius: 50%; background: transparent; color: #171717; cursor: pointer;" style-hover="background: #F1F1F1;">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>
+    </button>
+    <div style="width: 1px; height: 24px; margin: 0 4px; background: #E6E6E6;"></div>
+    <button onClick="{{ fit }}" style="height: 42px; padding: 0 18px; border: none; border-radius: 100px; background: #171717; color: #fff; font-family: inherit; font-size: 13.5px; font-weight: 500; cursor: pointer;">Fit all</button>
+  </div>
+
+  <p style="{{ hintStyle }}">Drag to pan · scroll or pinch to zoom</p>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;: {&quot;width&quot;: 1280, &quot;height&quot;: 800}}">
+const MIN_S = 0.04, MAX_S = 4;
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+class Component extends DCLogic {
+  state = { x: 0, y: 0, s: 0.2, ready: false, hint: true };
+
+  vp = React.createRef();
+  world = React.createRef();
+  bar = React.createRef();
+  s1 = React.createRef();
+  s2 = React.createRef();
+  s3 = React.createRef();
+
+  componentDidMount() {
+    const vp = this.vp.current;
+    if (!vp) return;
+
+    this._onWheel = (e) => {
+      e.preventDefault();
+      const r = vp.getBoundingClientRect();
+      const cx = e.clientX - r.left, cy = e.clientY - r.top;
+      const factor = Math.exp(-e.deltaY * 0.0016);
+      this.zoomAt(cx, cy, factor);
+    };
+    vp.addEventListener('wheel', this._onWheel, { passive: false });
+
+    const pts = new Map();
+    let last = null;
+
+    this._down = (e) => {
+      pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      vp.setPointerCapture(e.pointerId);
+      vp.style.cursor = 'grabbing';
+      last = null;
+      if (this.state.hint) this.setState({ hint: false });
+    };
+    this._move = (e) => {
+      if (!pts.has(e.pointerId)) return;
+      pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      const arr = [...pts.values()];
+      if (arr.length === 1) {
+        if (last) {
+          const dx = arr[0].x - last.x, dy = arr[0].y - last.y;
+          this.setState(st => ({ x: st.x + dx, y: st.y + dy }));
+        }
+        last = { x: arr[0].x, y: arr[0].y };
+      } else if (arr.length >= 2) {
+        const d = Math.hypot(arr[0].x - arr[1].x, arr[0].y - arr[1].y);
+        const mid = { x: (arr[0].x + arr[1].x) / 2, y: (arr[0].y + arr[1].y) / 2 };
+        if (last && last.d) {
+          const r = vp.getBoundingClientRect();
+          this.zoomAt(mid.x - r.left, mid.y - r.top, d / last.d);
+          this.setState(st => ({ x: st.x + (mid.x - last.x), y: st.y + (mid.y - last.y) }));
+        }
+        last = { x: mid.x, y: mid.y, d };
+      }
+    };
+    this._up = (e) => {
+      pts.delete(e.pointerId);
+      last = null;
+      if (pts.size === 0) vp.style.cursor = 'grab';
+    };
+    vp.addEventListener('pointerdown', this._down);
+    vp.addEventListener('pointermove', this._move);
+    vp.addEventListener('pointerup', this._up);
+    vp.addEventListener('pointercancel', this._up);
+
+    this._resize = () => this.fitAll();
+    window.addEventListener('resize', this._resize);
+
+    // wait for images so the world has its final size, then frame it
+    const imgs = [...(this.world.current ? this.world.current.querySelectorAll('img') : [])];
+    let left = imgs.filter(i => !i.complete).length;
+    const done = () => { if (--left <= 0) this.fitAll(); };
+    if (left === 0) this.fitAll();
+    else imgs.forEach(i => { if (!i.complete) { i.addEventListener('load', done); i.addEventListener('error', done); } });
+    this._t = setTimeout(() => this.fitAll(), 1200);
+    this._hintT = setTimeout(() => this.setState({ hint: false }), 5200);
+  }
+
+  componentWillUnmount() {
+    const vp = this.vp.current;
+    if (vp) {
+      vp.removeEventListener('wheel', this._onWheel);
+      vp.removeEventListener('pointerdown', this._down);
+      vp.removeEventListener('pointermove', this._move);
+      vp.removeEventListener('pointerup', this._up);
+      vp.removeEventListener('pointercancel', this._up);
+    }
+    window.removeEventListener('resize', this._resize);
+    clearTimeout(this._t);
+    clearTimeout(this._hintT);
+  }
+
+  zoomAt(cx, cy, factor) {
+    this.setState(st => {
+      const s2 = clamp(st.s * factor, MIN_S, MAX_S);
+      const k = s2 / st.s;
+      return { s: s2, x: cx - (cx - st.x) * k, y: cy - (cy - st.y) * k, hint: false };
+    });
+  }
+
+  zoomCenter(factor) {
+    const vp = this.vp.current;
+    if (!vp) return;
+    this.zoomAt(vp.clientWidth / 2, vp.clientHeight / 2, factor);
+  }
+
+  barH() {
+    return (this.bar.current ? this.bar.current.offsetHeight : 0) + 8;
+  }
+
+  fitAll() {
+    const vp = this.vp.current, w = this.world.current;
+    if (!vp || !w) return;
+    const ww = w.offsetWidth, wh = w.offsetHeight;
+    if (!ww || !wh) return;
+    const top = this.barH(), avail = vp.clientHeight - top - 76, pad = 0.94;
+    const s = clamp(Math.min((vp.clientWidth * pad) / ww, (avail * pad) / wh), MIN_S, MAX_S);
+    this.setState({ s, x: (vp.clientWidth - ww * s) / 2, y: top + (avail - wh * s) / 2, ready: true });
+  }
+
+  // Sections are dominated by tall full-page screenshots, so fit WIDTH and
+  // anchor near the top — the reader then pans down through the board.
+  frame(ref) {
+    const vp = this.vp.current, el = ref.current;
+    if (!vp || !el) return;
+    const ew = el.offsetWidth, eh = el.offsetHeight;
+    const ox = el.offsetLeft, oy = el.offsetTop;
+    const top = this.barH();
+    const s = clamp((vp.clientWidth * 0.92) / ew, MIN_S, 1);
+    const avail = vp.clientHeight - top - 76;
+    const sh = eh * s;
+    this.setState({
+      s,
+      x: vp.clientWidth / 2 - (ox + ew / 2) * s,
+      y: sh <= avail ? top + (avail - sh) / 2 : top + 24 - oy * s,
+      hint: false,
+    });
+  }
+
+  renderVals() {
+    const { x, y, s, ready, hint } = this.state;
+    return {
+      vpRef: this.vp,
+      worldRef: this.world,
+      barRef: this.bar,
+      sec1Ref: this.s1,
+      sec2Ref: this.s2,
+      sec3Ref: this.s3,
+      worldStyle: 'position: absolute; top: 0; left: 0; transform-origin: 0 0; transform: translate3d(' + x + 'px,' + y + 'px,0) scale(' + s + '); opacity: ' + (ready ? 1 : 0) + '; transition: opacity .35s ease;',
+      zoomLabel: Math.round(s * 100) + '%',
+      zoomIn: () => this.zoomCenter(1.25),
+      zoomOut: () => this.zoomCenter(1 / 1.25),
+      fit: () => this.fitAll(),
+      go1: () => this.frame(this.s1),
+      go2: () => this.frame(this.s2),
+      go3: () => this.frame(this.s3),
+      hintStyle: 'position: absolute; bottom: 76px; left: 50%; transform: translateX(-50%); margin: 0; padding: 8px 16px; border-radius: 100px; background: rgba(23,23,23,.86); color: #fff; font-size: 13px; font-weight: 500; white-space: nowrap; pointer-events: none; transition: opacity .5s ease; opacity: ' + (hint ? 1 : 0) + ';',
+    };
+  }
+}
+</script>
+</body>
+</html>

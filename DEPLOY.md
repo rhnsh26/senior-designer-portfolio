@@ -11,7 +11,7 @@ Static site — no build step. Upload the folder as-is.
 Or drag the folder onto vercel.com/new.
 
 ## Netlify / Cloudflare Pages / GitHub Pages / any static host
-`index.html` redirects to the portfolio, so the root works without rewrite rules. Pretty routes (`/zone`) are Vercel-only; the `.dc.html` URLs work everywhere.
+There is no `index.html`: on Vercel the `/` rewrite in `vercel.json` serves the homepage. Other hosts need an equivalent rewrite for `/` (or link straight to `Rohan%20Sharma%20Portfolio.dc.html`). Pretty routes (`/zone`) are Vercel-only; the `.dc.html` URLs work everywhere.
 
 ## What must ship
 - `*.dc.html` — the five pages
@@ -19,7 +19,7 @@ Or drag the folder onto vercel.com/new.
 - `assets/` — case-study imagery (WebP) and the CV PDF
 - `assets/gallery/` — compressed WebP copies of the Design gallery images used on the home page
 - `_ds/` — design-system stylesheet and bundle
-- `index.html`, `vercel.json`
+- `vercel.json`
 
 `uploads/*.pdf` and `uploads/*.dc*.html` are working source files and can be deleted before deploying.
 

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Uniqlo app · Self-initiated UX audit — Rohan Sharma</title>
-<meta name="description" content="Reworked imagery, variant selection and the add-to-cart path so shoppers can judge fit and finish without leaving the page.">
+<meta name="description" content="A self-initiated redesign of the Uniqlo app’s product and cart pages: clearer pricing and stock, editable size and color, and an AI try-on concept.">
 <link rel="canonical" href="https://rhnsh-portfolio.vercel.app/uniqlo">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
@@ -12,14 +12,15 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Rohan Sharma">
 <meta property="og:title" content="Uniqlo app · Self-initiated UX audit — Rohan Sharma">
-<meta property="og:description" content="Reworked imagery, variant selection and the add-to-cart path so shoppers can judge fit and finish without leaving the page.">
+<meta property="og:description" content="A self-initiated redesign of the Uniqlo app’s product and cart pages: clearer pricing and stock, editable size and color, and an AI try-on concept.">
 <meta property="og:url" content="https://rhnsh-portfolio.vercel.app/uniqlo">
 <meta property="og:image" content="https://rhnsh-portfolio.vercel.app/assets/og-uniqlo.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Three redesigned Uniqlo app screens: cart, product page with color options and an AI try-on button, and reviews">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Uniqlo app · Self-initiated UX audit — Rohan Sharma">
-<meta name="twitter:description" content="Reworked imagery, variant selection and the add-to-cart path so shoppers can judge fit and finish without leaving the page.">
+<meta name="twitter:description" content="A self-initiated redesign of the Uniqlo app’s product and cart pages: clearer pricing and stock, editable size and color, and an AI try-on concept.">
 <meta name="twitter:image" content="https://rhnsh-portfolio.vercel.app/assets/og-uniqlo.jpg">
 <script src="./support.js"></script>
 </head>
@@ -59,7 +60,7 @@
                 <span style="width: 14px; height: 14px; border-radius: 50%; background: #FF0011;"></span>
                 <p style="margin: 0; font-size: 30px; font-weight: 600; letter-spacing: -0.8px; color: #171717;">Before — UX audit</p>
               </div>
-              <p style="margin: 0; max-width: 1100px; font-size: 21px; line-height: 1.5; color: #6E6E6E;">Heuristic pass on the live app. Issues tagged by principle — progressive disclosure, visual hierarchy, Hick's law, scarcity signals — and colour-coded by severity.</p>
+              <p style="margin: 0; max-width: 1100px; font-size: 21px; line-height: 1.5; color: #6E6E6E;">Heuristic pass on the live app. Issues tagged by principle — progressive disclosure, visual hierarchy, Hick's law, scarcity signals — and color-coded by severity.</p>
               <img src="assets/uniqlo/product-before-sm.webp" alt="Product page UX audit board with annotated issues" style="width: 1100px; height: auto; display: block; border: 1px solid #EDEDED;">
             </div>
             <div style="display: flex; flex-direction: column; gap: 20px;">
@@ -92,7 +93,7 @@
                 <span style="width: 14px; height: 14px; border-radius: 50%; background: #FF0011;"></span>
                 <p style="margin: 0; font-size: 30px; font-weight: 600; letter-spacing: -0.8px; color: #171717;">Before — UX audit</p>
               </div>
-              <p style="margin: 0; max-width: 900px; font-size: 21px; line-height: 1.5; color: #6E6E6E;">Four mid-impact findings: no per-item selection, size and colour locked after adding, voucher naming that hides the actual offer, and no trust or returns copy anywhere near checkout.</p>
+              <p style="margin: 0; max-width: 900px; font-size: 21px; line-height: 1.5; color: #6E6E6E;">Four mid-impact findings: no per-item selection, size and color locked after adding, voucher naming that hides the actual offer, and no trust or returns copy anywhere near checkout.</p>
               <img src="assets/uniqlo/cart-before-sm.webp" alt="Cart page UX audit board with annotated issues" style="width: 900px; height: auto; display: block; border: 1px solid #EDEDED;">
             </div>
             <div style="display: flex; flex-direction: column; gap: 20px;">
@@ -100,7 +101,7 @@
                 <span style="width: 14px; height: 14px; border-radius: 50%; background: #17A34A;"></span>
                 <p style="margin: 0; font-size: 30px; font-weight: 600; letter-spacing: -0.8px; color: #171717;">After — redesign</p>
               </div>
-              <p style="margin: 0; max-width: 380px; font-size: 21px; line-height: 1.5; color: #6E6E6E;">Per-item checkboxes and Select all, editable size and colour inline, an itemised order summary, and trust cues stacked above a persistent checkout bar.</p>
+              <p style="margin: 0; max-width: 380px; font-size: 21px; line-height: 1.5; color: #6E6E6E;">Per-item checkboxes and Select all, editable size and color inline, an itemized order summary, and trust cues stacked above a persistent checkout bar.</p>
               <img src="assets/uniqlo/cart-after-sm.webp" alt="Redesigned Uniqlo cart page" style="width: 380px; height: auto; display: block; border: 1px solid #EDEDED;">
             </div>
             <div style="display: flex; flex-direction: column; gap: 20px;">
@@ -121,7 +122,7 @@
           </div>
           <div style="display: flex; flex-direction: column; gap: 20px;">
             <p style="margin: 0; font-size: 30px; font-weight: 600; letter-spacing: -0.8px; color: #171717;">Uniqlo AI — virtual try-on</p>
-            <p style="margin: 0; max-width: 780px; font-size: 21px; line-height: 1.5; color: #6E6E6E;">Scan once to get a recommended size, then try the full look on yourself. Sizes run down the left, colourways down the right, and the catalogue slides in from the bottom by category — so changing garment, colour and size never leaves the try-on view.</p>
+            <p style="margin: 0; max-width: 780px; font-size: 21px; line-height: 1.5; color: #6E6E6E;">Scan once to get a recommended size, then try the full look on yourself. Sizes run down the left, colorways down the right, and the catalog slides in from the bottom by category — so changing garment, color and size never leaves the try-on view.</p>
             <img src="assets/uniqlo/ai-concept-sm.webp" alt="Uniqlo AI virtual try-on concept screen" style="width: 780px; height: auto; display: block; border: 1px solid #EDEDED;">
           </div>
         </section>

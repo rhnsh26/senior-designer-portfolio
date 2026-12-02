@@ -40,6 +40,7 @@
 </style>
 </helmet>
 
+<main id="main">
 <div style="position: fixed; inset: 0; background: #FFFFFF;">
 
   <div ref="{{ vpRef }}" style="position: absolute; inset: 0; overflow: hidden; cursor: grab; touch-action: none; background-color: #FFFFFF; background-image: radial-gradient(#E4E4E4 1px, transparent 1px); background-size: 26px 26px;">
@@ -156,6 +157,7 @@
 
   <p style="{{ hintStyle }}">Drag to pan · scroll or pinch to zoom</p>
 </div>
+</main>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;: {&quot;width&quot;: 1280, &quot;height&quot;: 800}}">
 const MIN_S = 0.04, MAX_S = 4;

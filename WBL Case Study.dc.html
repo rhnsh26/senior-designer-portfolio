@@ -38,8 +38,13 @@
   a:hover { color: #E11D64; }
   ::selection { background: #171717; color: #fff; }
   @keyframes cs-rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+  .skip-link { position: fixed; top: 12px; left: 12px; z-index: 10000; padding: 12px 18px; border-radius: 100px; background: #171717; color: #fff; font-size: 15px; font-weight: 500; transform: translateY(-160%); transition: transform .2s ease; }
+  .skip-link:focus, .skip-link:focus-visible { transform: none; color: #fff; }
+  @media (prefers-reduced-motion: reduce) { .skip-link { transition: none; } }
 </style>
 </helmet>
+
+<a class="skip-link" href="#main">Skip to content</a>
 
 <div style="max-width: 1027px; margin: 0 auto; padding: 28px 32px 0;">
 
@@ -53,6 +58,10 @@
       LinkedIn
     </a>
   </header>
+</div>
+
+<main id="main" tabindex="-1" style="outline: none;">
+<div style="max-width: 1027px; margin: 0 auto; padding: 0 32px;">
 
   <section style="padding: 60px 0 0; animation: cs-rise .7s ease both;">
     <div style="display: inline-flex; align-items: center; gap: 8px; height: 30px; padding: 0 14px; margin: 0 0 22px; border-radius: 100px; background: #F1F1F1; border: 1px solid #E2E2E2;">
@@ -374,6 +383,7 @@
     </div>
   </section>
 </div>
+</main>
 
 <!-- Lightbox -->
 <div style="{{ lbOverlay }}" onClick="{{ lbClose }}">

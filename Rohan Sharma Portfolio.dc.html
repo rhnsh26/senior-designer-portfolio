@@ -182,11 +182,11 @@
       <span style="font-size: 13px; font-weight: 500; letter-spacing: -0.1px; color: #171717;">Open to work</span>
     </div>
 
-    <h1 style="margin: 0; max-width: 950px; font-size: clamp(26px, 3.7vw, 38px); line-height: 1.18; font-weight: 500; letter-spacing: -1.2px; text-wrap: pretty;">I’m a product designer who thinks like an engineer, moves fast, and <span style="font-family: 'Caveat', cursive; font-weight: 600; letter-spacing: 0; font-size: 1.16em; color: #E11D64;">obsesses over details</span>—using UI to earn trust and UX to turn great products into growing businesses.</h1>
+    <h1 style="margin: 0; max-width: 950px; font-size: clamp(26px, 3.7vw, 38px); line-height: 1.18; font-weight: 500; letter-spacing: -1.2px; text-wrap: pretty;">I’m a product designer who thinks like an engineer, moves fast and <span style="font-family: 'Caveat', cursive; font-weight: 600; letter-spacing: 0; font-size: 1.16em; color: #E11D64;">obsesses over details</span>.</h1>
 
     <div style="position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 44px;">
       <a href="assets/Rohan-Sharma-CV.pdf" target="_blank" rel="noopener" style="display: flex; align-items: center; gap: 10px; height: 52px; padding: 0 26px; border-radius: 100px; background: #171717; color: #fff; font-size: 16px; font-weight: 500; letter-spacing: -0.2px;" style-hover="background: #000;">
-        Get resume
+        Resume (PDF)
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 11l5 5 5-5M5 20h14"></path></svg>
       </a>
       <button ref="{{ mailRef }}" class="{{ mailBtnClass }}" onClick="{{ copyEmail }}" style="position: relative; display: flex; align-items: center; gap: 10px; height: 52px; padding: 0 26px; border: 1.5px solid #E9E9E9; border-radius: 100px; background: #F6F6F6; color: #171717; font-size: 16px; font-weight: 500; letter-spacing: -0.2px; cursor: pointer;" style-hover="border-color: #171717;">
@@ -205,12 +205,12 @@
     <div style="display: flex; flex-direction: column; gap: 88px;">
       <sc-for list="{{ featured }}" as="item" hint-placeholder-count="2">
         <article data-reveal="" class="feat-article" style="perspective: 1400px;">
-          <a href="{{ item.href }}" class="feat-card" data-cursor="Read story" style="display: block; text-decoration: none; color: inherit; {{ item.frame }}">
+          <a href="{{ item.href }}" class="feat-card" data-cursor="Read case study" style="display: block; text-decoration: none; color: inherit; {{ item.frame }}">
             <div class="feat-inner" style="{{ item.inner }}">
               <sc-if value="{{ item.bleed }}" hint-placeholder-val="{{ true }}">
                 <div class="feat-bg" style="{{ item.bg }}">
                   <div class="feat-tilt" style="{{ item.shotFrame }}">
-                    <div role="img" aria-label="{{ item.kicker }}" class="feat-shot" style="{{ item.shot }}"></div>
+                    <div role="img" aria-label="{{ item.alt }}" class="feat-shot" style="{{ item.shot }}"></div>
                   </div>
                 </div>
               </sc-if>
@@ -220,13 +220,13 @@
             </div>
           </a>
           <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 28px; margin-top: 24px; flex-wrap: wrap;">
-            <a href="{{ item.href }}" data-cursor="Read story" style="display: block; text-decoration: none; color: inherit; max-width: 660px;">
+            <a href="{{ item.href }}" data-cursor="Read case study" style="display: block; text-decoration: none; color: inherit; max-width: 660px;">
               <p style="margin: 0 0 12px; font-size: 12px; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; color: #8D8D8D;">{{ item.kicker }}</p>
               <h3 style="margin: 0 0 12px; font-size: clamp(22px, 3vw, 31px); line-height: 1.14; font-weight: 600; letter-spacing: -1px;">{{ item.titleA }}<span data-count="" style="color: #E11D64;">{{ item.metric }}</span>{{ item.titleB }}</h3>
               <p style="margin: 0; font-size: 16px; line-height: 1.55; color: #6E6E6E; letter-spacing: -0.1px;">{{ item.context }}</p>
             </a>
-            <a class="rs-story" href="{{ item.href }}" data-cursor="Read story" style="display: flex; align-items: center; gap: 12px; height: 48px; padding: 0 14px 0 22px; border-radius: 100px; border: 1.5px solid #E4E4E4; font-size: 15px; font-weight: 500; flex-shrink: 0;">
-              Read story
+            <a class="rs-story" href="{{ item.href }}" data-cursor="Read case study" style="display: flex; align-items: center; gap: 12px; height: 48px; padding: 0 14px 0 22px; border-radius: 100px; border: 1.5px solid #E4E4E4; font-size: 15px; font-weight: 500; flex-shrink: 0;">
+              Read case study
               <span class="rs-story-ic" style="display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #171717; color: #fff;">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
               </span>
@@ -239,16 +239,16 @@
 
   <section style="padding: 104px 0 0;">
     <div data-reveal="" style="margin: 0 0 36px;">
-      <h2 style="margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -0.7px;">Case studies &amp; other work</h2>
+      <h2 style="margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -0.7px;">More case studies</h2>
     </div>
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 40px 28px;">
       <sc-for list="{{ studies }}" as="item" hint-placeholder-count="3">
-        <a href="{{ item.href }}" data-reveal="" class="cs-card" data-cursor="Open case study" style="display: block; color: inherit;">
+        <a href="{{ item.href }}" data-reveal="" class="cs-card" data-cursor="Read case study" style="display: block; color: inherit;">
           <div style="{{ item.frame }}">
             <div style="{{ item.inner }}">
               <sc-if value="{{ item.hasImg }}" hint-placeholder-val="{{ false }}">
                 <div style="{{ item.bg }}">
-                  <div role="img" aria-label="{{ item.kicker }}" class="cs-shot" style="{{ item.shot }}"></div>
+                  <div role="img" aria-label="{{ item.alt }}" class="cs-shot" style="{{ item.shot }}"></div>
                 </div>
               </sc-if>
               <sc-if value="{{ item.needsSlot }}" hint-placeholder-val="{{ true }}">
@@ -286,7 +286,7 @@
     <div ref="{{ trackRef }}" style="display: flex; gap: 20px; width: max-content; will-change: transform;">
       <sc-for list="{{ galleryDoubled }}" as="card" hint-placeholder-count="20">
         <div style="flex: 0 0 auto; width: {{ cardW }}; display: flex; flex-direction: column; gap: 12px;">
-          <div class="gc-card" data-cursor="View design" style="{{ card.box }}">
+          <div class="gc-card" style="{{ card.box }}">
             <div class="{{ card.cls }}" style="{{ card.img }}"></div>
           </div>
           <div>
@@ -302,7 +302,7 @@
     <div ref="{{ track2Ref }}" style="display: flex; gap: 20px; width: max-content; will-change: transform;">
       <sc-for list="{{ galleryDoubled2 }}" as="card" hint-placeholder-count="20">
         <div style="flex: 0 0 auto; width: {{ cardW }}; display: flex; flex-direction: column; gap: 12px;">
-          <div class="gc-card" data-cursor="View design" style="{{ card.box }}">
+          <div class="gc-card" style="{{ card.box }}">
             <div class="{{ card.cls }}" style="{{ card.img }}"></div>
           </div>
           <div>
@@ -348,8 +348,8 @@
     <div data-reveal="" class="ab-wrap">
       <div>
         <p style="margin: 0 0 22px; font-family: 'Caveat', cursive; font-size: 24px; font-weight: 600; letter-spacing: 0; color: #8D8D8D;">About me</p>
-        <h2 style="margin: 0 0 22px; font-size: clamp(22px, 2.4vw, 28px); line-height: 1.22; font-weight: 600; letter-spacing: -1px; text-wrap: pretty;">I turn complex ideas into products that look distinctive, trustful and enjoyable.</h2>
-        <p style="margin: 0 0 40px; font-size: 14.5px; line-height: 1.6; color: #6E6E6E; letter-spacing: -0.2px;">Seven years across gaming, sports and fintech. I own the work end to end — research, flows, interface, motion — and I ship it.</p>
+        <h2 style="margin: 0 0 22px; font-size: clamp(22px, 2.4vw, 28px); line-height: 1.22; font-weight: 600; letter-spacing: -1px; text-wrap: pretty;">I turn complex ideas into products that feel distinctive, trustworthy and enjoyable.</h2>
+        <p style="margin: 0 0 40px; font-size: 14.5px; line-height: 1.6; color: #6E6E6E; letter-spacing: -0.2px;">7+ years across gaming, sports and fintech. I own the work end to end — research, flows, interface, motion — and I ship it.</p>
         <p style="margin: 0 0 16px; font-size: 13px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: #8D8D8D;">My skills</p>
         <div style="display: flex; flex-wrap: wrap; gap: 9px;">
           <sc-for list="{{ tools }}" as="tool" hint-placeholder-count="12">
@@ -385,18 +385,18 @@
         <div class="ab-row">
           <div class="ab-head">
             <svg class="ab-ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 17 9 11 13 15 21 7"></polyline><polyline points="15 7 21 7 21 13"></polyline></svg>
-            <h3 class="ab-h">Generalist → T shaped designer</h3>
+            <h3 class="ab-h">Generalist → T-shaped designer</h3>
             <span class="ab-prev">Started out designing logos, social posts, brand assets and websites…</span>
           </div>
-          <p class="ab-full">Started out designing logos, social posts, brand assets and websites — a bit of everything. My premium pitch decks even helped win funding. Gradually, I grew into UX.</p>
+          <p class="ab-full">Started out designing logos, social posts, brand assets and websites — a bit of everything. My pitch decks even helped win funding. Then I grew into UX.</p>
         </div>
         <div class="ab-row">
           <div class="ab-head">
             <svg class="ab-ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.7 5 5 1.7-5 1.7L12 16.4 10.3 11.4l-5-1.7 5-1.7z"></path><path d="M19 15l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"></path></svg>
             <h3 class="ab-h">AI is my current playground</h3>
-            <span class="ab-prev">Experimenting with Claude skills, Agentic AI, RAG and LangChain…</span>
+            <span class="ab-prev">Experimenting with Claude skills, agentic AI, RAG and LangChain…</span>
           </div>
-          <p class="ab-full">Experimenting with Claude skills, Agentic AI, RAG and LangChain — figuring out how AI changes the way we design and build.</p>
+          <p class="ab-full">Experimenting with Claude skills, agentic AI, RAG and LangChain — figuring out how AI changes the way we design and build.</p>
         </div>
         <div class="ab-row">
           <div class="ab-head">
@@ -409,7 +409,7 @@
         <div class="ab-row">
           <div class="ab-head">
             <svg class="ab-ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16"></rect><line x1="7" y1="4" x2="7" y2="20"></line><line x1="17" y1="4" x2="17" y2="20"></line><line x1="3" y1="12" x2="21" y2="12"></line></svg>
-            <h3 class="ab-h">I like what happens behind the scene</h3>
+            <h3 class="ab-h">I like what happens behind the scenes</h3>
             <span class="ab-prev">Filmmaking fascinates me — camera, lighting, sound, pacing…</span>
           </div>
           <p class="ab-full">Filmmaking fascinates me — camera, lighting, sound, pacing and the tiny details that make a scene feel right. I notice the same in design.</p>
@@ -417,7 +417,7 @@
         <div class="ab-row">
           <div class="ab-head">
             <svg class="ab-ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle><line x1="9" y1="18" x2="9" y2="5"></line><line x1="21" y1="16" x2="21" y2="3"></line><path d="M9 5l12-2"></path></svg>
-            <h3 class="ab-h">Classic musical taste</h3>
+            <h3 class="ab-h">Old Hindi songs on repeat</h3>
             <span class="ab-prev">Kishore Kumar, R. D. Burman, Mohammed Rafi — old songs are a constant.</span>
           </div>
           <p class="ab-full">Kishore Kumar, R. D. Burman, Mohammed Rafi — old songs are a constant. My design taste evolved faster than my music taste.</p>
@@ -449,10 +449,10 @@
   <canvas ref="{{ pgRef }}" style="display: block; width: 100%; height: 320px; touch-action: none; border-bottom: 1px solid #ECECEC;"></canvas>
   <div style="display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 22px 24px 44px;">
     <div style="display: flex; align-items: center; gap: 20px; font-size: 13px; color: #8D8D8D;">
-      <span style="display: flex; align-items: center; gap: 8px;"><span style="width: 26px; height: 16px; border-radius: 100px; background: #E4DCFB;"></span>Filled come to you</span>
-      <span style="display: flex; align-items: center; gap: 8px;"><span style="width: 26px; height: 16px; border-radius: 100px; background: #fff; border: 2px solid #E4DCFB;"></span>Outlined dodge away</span>
+      <span style="display: flex; align-items: center; gap: 8px;"><span style="width: 26px; height: 16px; border-radius: 100px; background: #E4DCFB;"></span>Filled ones follow your cursor</span>
+      <span style="display: flex; align-items: center; gap: 8px;"><span style="width: 26px; height: 16px; border-radius: 100px; background: #fff; border: 2px solid #E4DCFB;"></span>Outlined ones run from it</span>
     </div>
-    <p style="margin: 0; font-size: 14px; color: #8D8D8D; text-align: center;">Designed and built by Rohan Sharma. <span style="font-family: 'Caveat', cursive; font-size: 19px;">Push the pile around.</span></p>
+    <p style="margin: 0; font-size: 14px; color: #8D8D8D; text-align: center;">Designed and built by Rohan Sharma.</p>
   </div>
 </footer>
 
@@ -462,24 +462,24 @@ const FEATURED = [
   {
     slotId: "feat-zone", slotHint: "Drop the Zone dashboard / gameplay screen", href: "Zone%20Case%20Study.dc.html",
     bleed: true, bg: "assets/zone-bg.webp", shot: "assets/zone-shot.webp", shotPos: "bottom right", tint: "#E8EEF6", kicker: "Zone · Web3 gaming",
+    alt: "Zone web and mobile app showing the games lobby with Ludo Dash and live tournaments",
     titleA: "Scaled Zone to ", metric: "600K+", titleB: " players and 21M transactions",
     context: "End-to-end experience for a hypercasual Web3 platform that became a leading app on the Algorand blockchain. Engagement up 25% in six months."
   },
   {
     slotId: "feat-wbl", slotHint: "Drop the WBL tournament dashboard", href: "WBL%20Case%20Study.dc.html",
     bleed: true, bg: "assets/wbl-bg.webp", shot: "assets/wbl-shot.webp", shotPos: "bottom center", tint: "#F1EDE7", kicker: "World Bowling League · Tournament ops",
+    alt: "WBL tournament dashboard listing upcoming leagues with prize pools, participants and fees",
     titleA: "Cut league setup time by ", metric: "30%", titleB: "",
-    context: "Redesigned the tournament management system organisers use to run bowling leagues end to end, turning a tangle of forms into an intuitive stepped flow."
+    context: "Redesigned the tournament management system organizers use to run bowling leagues end to end, turning a tangle of forms into a clear, stepped flow."
   }
 ];
 
 const STUDIES = [
-  { href: "ExamArena%20Case%20Study.dc.html", slotId: "cs-exam", src: "assets/examarena-bg.webp", shot: "assets/examarena-shot.webp", shotTop: "8%", shotSide: "6%", shotBottom: "8%", tint: "#EDEEF6", kicker: "ExamArena · EdTech",
-    title: "A photographed syllabus becomes a study plan",
-    context: "Capture, schedule and focus mode across three flows, with rewards keeping students on the plan." },
-  { href: "Uniqlo%20UX%20Audit.dc.html", slotId: "cs-artha", src: "assets/uniqlo-bg.webp", shot: "assets/uniqlo-shot.webp", shotTop: "4%", shotSide: "2%", shotBottom: "-22%", tint: "#E9F1EC", kicker: "Uniqlo App · UX audit",
-    title: "Fashion app product page, UX audit",
-    context: "Reworked imagery, variant selection and the add-to-cart path so shoppers can judge fit and finish without leaving the page." }
+  { href: "ExamArena%20Case%20Study.dc.html", slotId: "cs-exam", src: "assets/examarena-bg.webp", shot: "assets/examarena-shot.webp", shotTop: "8%", shotSide: "6%", shotBottom: "8%", tint: "#EDEEF6", kicker: "ExamArena · EdTech · Prototype",
+    alt: "Three ExamArena phone screens: syllabus capture, today’s study task and the rewards screen",
+    title: "From a photo of the syllabus to a study routine students keep",
+    context: "Sole product designer on a study app for JEE, NEET and UPSC students: syllabus capture, focus mode and rewards, across 17 screens for iOS and Android." }
 ];
 
 const GALLERY = [
@@ -487,19 +487,19 @@ const GALLERY = [
   { name: "AFK Elephants", desc: "Zone NFT landing page", file: "AFK Elephants - Zone NFT landing page.png" },
   { name: "Bit Billionaire", desc: "Telegram game app", file: "Bit Billionaire 1 _ A telegram game app.png", mobile: true },
   { name: "Griffex", desc: "Landing page", file: "Griffex Landing page.png" },
-  { name: "Project Artha", desc: "Stake page", file: "Project Artha stake page.png" },
+  { name: "Project Artha", desc: "Staking page", file: "Project Artha stake page.png" },
   { name: "Trybl", desc: "Telegram mini app", file: "Trybl telegram mini app.png", mobile: true },
   { name: "Qume", desc: "Landing page", file: "Qume Landing page.png" },
-  { name: "Team Blue Rising", desc: "E1 electric boat racing team", file: "Team Blue Rising - E1 electric boat racing team co owned by Virat Kohli.png" },
+  { name: "Team Blue Rising", desc: "E1 boat racing team co-owned by Virat Kohli", file: "Team Blue Rising - E1 electric boat racing team co owned by Virat Kohli.png" },
   { name: "WBL App", desc: "For players", file: "WBL App _ For players.png" },
   { name: "Gamer Dojo", desc: "Events ecosystem", file: "Gamer Dojo.png" },
   { name: "Griffex", desc: "Wallet screen", file: "Griffex Wallet screen.png" },
   { name: "Bit Billionaire", desc: "Telegram game app", file: "BIt Billionaire 2 _ A telegram game app.png", mobile: true },
-  { name: "Project Artha", desc: "Decentralised lending protocol", file: "Project Artha_ A decentralised lending protocol.png" },
-  { name: "Trybl", desc: "AI powered operation platform", file: "Trybl _ AI powered operation platform.png" },
+  { name: "Project Artha", desc: "Decentralized lending protocol", file: "Project Artha_ A decentralised lending protocol.png" },
+  { name: "Trybl", desc: "AI-powered operations platform", file: "Trybl _ AI powered operation platform.png" },
   { name: "WBL", desc: "Watch app", file: "WBL Watch App.png", mobile: true },
   { name: "Qume", desc: "Yield page", file: "Qume yield page.png" },
-  { name: "Trybl", desc: "AI powered Game GenAI", file: "Trybl _ Ai powered Game GenAI.png" },
+  { name: "Trybl", desc: "AI-powered game generator", file: "Trybl _ Ai powered Game GenAI.png" },
   { name: "WBL", desc: "App screen", file: "WBL app screen.png" }
 ];
 
@@ -518,10 +518,10 @@ function galCard(g) {
 }
 
 const ROLES = [
-  { company: "LeagueSportsCo", position: "Design Lead", dates: "FEB 2021 — PRESENT", blurb: "Lead designer across a suite of gaming and sports products — Zone, WBL and Trybl. Owned research, flows, UI and motion end to end, shipping apps that scaled to 600K+ users and 21M transactions." },
+  { company: "LeagueSportsCo", position: "Design Lead", dates: "FEB 2021 — PRESENT", blurb: "Lead designer across a suite of gaming and sports products — Zone, WBL and Trybl. Owned research, flows, UI and motion end to end. Zone scaled to 600K+ players and 21M transactions; WBL cut league setup time by 30%." },
   { company: "Qume", position: "UI/UX Designer", dates: "MAR 2020 — FEB 2021", blurb: "Designed the crypto exchange and structured-yield platform: landing, buy/sell flows and the dual-currency yield dashboard. Turned dense trading data into clear, confident interfaces." },
   { company: "Griffex", position: "UI/UX Designer", dates: "JUN 2019 — FEB 2020", blurb: "Built the exchange landing page and wallet experience from the ground up — buy-in-three-steps onboarding, portfolio balances and a rewards system, keeping a friendly, approachable tone." },
-  { company: "Brainplay", position: "UI/UX Intern", dates: "DEC 2018 — MAR 2019", blurb: "First design role. Supported product screens and design-system work, learned to ship to real users, and set the foundation for a UX-plus-visual-plus-technical way of working." }
+  { company: "Brainplay", position: "UI/UX Intern", dates: "DEC 2018 — MAR 2019", blurb: "First design role. Supported product screens and design-system work and learned to ship to real users." }
 ];
 
 const ACHIEVEMENTS = [
@@ -531,8 +531,8 @@ const ACHIEVEMENTS = [
   { value: "15–20%", label: "Better retention through interaction design" }
 ];
 
-const TAGS_A = ["Interface Clarity", "From Chaos to Clarity", "Interaction Design", "Insight Research"];
-const TAGS_B = ["AI-Led Experiences", "Motion & Micro-interaction", "Design to Code", "Product Thinking", "Usability Testing", "Storytelling"];
+const TAGS_A = ["Product thinking", "Interaction design", "User research", "Usability testing"];
+const TAGS_B = ["Design to code", "Motion and micro-interactions", "AI-led experiences", "Interface clarity", "Storytelling"];
 
 const TOOLS = ["Figma", "Adobe XD", "Sketch", "Photoshop", "Illustrator", "Invision", "Zeplin", "Lottie", "Jitter", "HTML", "CSS", "JavaScript", "React", "Node"];
 

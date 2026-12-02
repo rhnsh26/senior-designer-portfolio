@@ -64,8 +64,12 @@
   .mnav-btn.open .mnav-bar1 { transform: translateY(6.5px) rotate(45deg); }
   .mnav-btn.open .mnav-bar2 { opacity: 0; }
   .mnav-btn.open .mnav-bar3 { transform: translateY(-6.5px) rotate(-45deg); }
-  .mnav-panel { position: absolute; top: calc(100% + 10px); right: 0; width: 240px; max-height: 0; opacity: 0; overflow: hidden; background: #fff; border-radius: 18px; border: 1px solid #EFEFEF; box-shadow: 0 24px 48px -20px rgba(23,23,23,.28), 0 4px 14px rgba(23,23,23,.06); transition: max-height .32s cubic-bezier(.22,1,.36,1), opacity .22s ease; }
-  .mnav-panel.open { max-height: 320px; opacity: 1; }
+  .mnav-panel { position: absolute; top: calc(100% + 10px); right: 0; width: 240px; max-height: 0; opacity: 0; visibility: hidden; overflow: hidden; background: #fff; border-radius: 18px; border: 1px solid #EFEFEF; box-shadow: 0 24px 48px -20px rgba(23,23,23,.28), 0 4px 14px rgba(23,23,23,.06); transition: max-height .32s cubic-bezier(.22,1,.36,1), opacity .22s ease, visibility 0s linear .32s; }
+  .mnav-panel.open { max-height: 320px; opacity: 1; visibility: visible; transition: max-height .32s cubic-bezier(.22,1,.36,1), opacity .22s ease, visibility 0s; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  .skip-link { position: fixed; top: 12px; left: 12px; z-index: 10000; padding: 12px 18px; border-radius: 100px; background: #171717; color: #fff; font-size: 15px; font-weight: 500; transform: translateY(-160%); transition: transform .2s ease; }
+  .skip-link:focus, .skip-link:focus-visible { transform: none; color: #fff; }
+  @media (prefers-reduced-motion: reduce) { .skip-link { transition: none; } }
   .mnav-panel-inner { padding: 8px; }
   .mnav-link { display: flex; align-items: center; justify-content: space-between; height: 46px; padding: 0 14px; border-radius: 11px; font-size: 15px; font-weight: 500; color: #171717; }
   .mnav-link:active { background: #F6F6F6; }
@@ -121,6 +125,8 @@
 
 <x-import component="MouseEffects" from="./click-effects.jsx" sound="{{ clickSound }}" hint-size="0,0"></x-import>
 
+<a class="skip-link" href="#top">Skip to content</a>
+
 <div ref="{{ curRef }}" aria-hidden="true" class="cur">
   <span class="cur-arrow">
     <svg width="26" height="26" viewBox="0 0 24 24" fill="#171717"><path d="M5.4 2.9a1.1 1.1 0 0 0-1.6 1.24l4.05 15.02a1.1 1.1 0 0 0 2.03.18l2.5-5.1 5.42-1.26a1.1 1.1 0 0 0 .34-1.98z"></path></svg>
@@ -131,6 +137,7 @@
   <span class="cur-label"></span>
 </div>
 
+<main id="main">
 <div style="max-width: 1030px; margin: 0 auto; padding: 0 32px;">
 
   <header style="display: flex; align-items: center; justify-content: space-between; gap: 24px; position: sticky; top: 0; z-index: 50; padding: 14px 0;" style-before="content: ''; position: absolute; top: 0; bottom: 0; left: 50%; transform: translateX(-50%); width: 100vw; background: rgba(255,255,255,.86); backdrop-filter: blur(10px); z-index: -1;">
@@ -157,7 +164,7 @@
       </a>
     </nav>
 
-    <button data-mobile-toggle="" class="{{ mobileNavBtnClass }}" onClick="{{ toggleMobileNav }}" aria-label="{{ mobileNavAriaLabel }}" aria-expanded="{{ mobileNavExpanded }}" aria-controls="mobile-nav-panel">
+    <button ref="{{ navBtnRef }}" data-mobile-toggle="" class="{{ mobileNavBtnClass }}" onClick="{{ toggleMobileNav }}" aria-label="{{ mobileNavAriaLabel }}" aria-expanded="{{ mobileNavExpanded }}" aria-controls="mobile-nav-panel">
       <span class="mnav-bar mnav-bar1"></span>
       <span class="mnav-bar mnav-bar2"></span>
       <span class="mnav-bar mnav-bar3"></span>
@@ -188,7 +195,7 @@
     </div>
   </header>
 
-  <section id="top" style="position: relative; padding: 40px 0 96px;">
+  <section id="top" tabindex="-1" style="position: relative; padding: 40px 0 96px; outline: none;">
     <div aria-hidden="true" style="position: absolute; left: 50%; transform: translateX(-50%); width: 100vw; top: -70px; bottom: -80px; overflow: hidden; pointer-events: none; -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 52%, transparent 96%); mask-image: linear-gradient(to bottom, #000 0%, #000 52%, transparent 96%);">
       <canvas ref="{{ gridRef }}" style="position: absolute; inset: 0; width: 100%; height: 100%;"></canvas>
     </div>
@@ -208,10 +215,16 @@
         Resume (PDF)
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 11l5 5 5-5M5 20h14"></path></svg>
       </a>
-      <button ref="{{ mailRef }}" class="{{ mailBtnClass }}" onClick="{{ copyEmail }}" style="position: relative; display: flex; align-items: center; gap: 10px; height: 52px; padding: 0 26px; border: 1.5px solid #E9E9E9; border-radius: 100px; background: #F6F6F6; color: #171717; font-size: 16px; font-weight: 500; letter-spacing: -0.2px; cursor: pointer;" style-hover="border-color: #171717;">
+      <button ref="{{ mailRef }}" class="{{ mailBtnClass }}" onClick="{{ copyEmail }}" style="position: relative; display: flex; align-items: center; gap: 10px; height: 52px; padding: 0 26px; border: 1.5px solid #E9E9E9; border-radius: 100px; background: #F6F6F6; color: #171717; font-size: 16px; font-weight: 500; letter-spacing: -0.2px; cursor: pointer; -webkit-user-select: text; user-select: text;" style-hover="border-color: #171717;">
         {{ mailLabel }}
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2.5"></rect><path d="M5 15V6a2 2 0 0 1 2-2h8"></path></svg>
       </button>
+      <sc-if value="{{ mailFailed }}" hint-placeholder-val="{{ false }}">
+        <a href="mailto:rhnsh26@gmail.com" aria-label="Email rhnsh26@gmail.com" style="display: grid; place-items: center; width: 52px; height: 52px; border: 1.5px solid #E9E9E9; border-radius: 100px; background: #F6F6F6; color: #171717;" style-hover="border-color: #171717;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"></rect><path d="m3.5 6.5 8.5 6.5 8.5-6.5"></path></svg>
+        </a>
+      </sc-if>
+      <span class="sr-only" aria-live="polite">{{ mailStatus }}</span>
     </div>
     </div>
   </section>
@@ -260,7 +273,7 @@
     <div data-reveal="" style="margin: 0 0 36px;">
       <h2 style="margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -0.7px;">More case studies</h2>
     </div>
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 40px 28px;">
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 40px 28px;">
       <sc-for list="{{ studies }}" as="item" hint-placeholder-count="3">
         <a href="{{ item.href }}" data-reveal="" class="cs-card" data-cursor="Read case study" style="display: block; color: inherit;">
           <div style="{{ item.frame }}">
@@ -343,7 +356,7 @@
     <div style="border-top: 1px solid #ECECEC;">
       <sc-for list="{{ roles }}" as="role" hint-placeholder-count="4">
         <div data-reveal="" style="border-bottom: 1px solid #ECECEC;">
-          <button onClick="{{ role.onToggle }}" style="width: 100%; display: flex; align-items: center; gap: 20px; padding: 20px 2px; background: none; border: none; cursor: pointer; text-align: left;">
+          <button onClick="{{ role.onToggle }}" aria-expanded="{{ role.expanded }}" aria-controls="{{ role.panelId }}" style="width: 100%; display: flex; align-items: center; gap: 20px; padding: 20px 2px; background: none; border: none; cursor: pointer; text-align: left;">
             <div style="flex: 1 1 auto; min-width: 0;">
               <div style="display: flex; align-items: center; gap: 12px;">
                 <span style="font-size: 16px; font-weight: 600; letter-spacing: -0.4px; color: #171717;">{{ role.company }}</span>
@@ -353,7 +366,7 @@
             </div>
             <span style="font-size: 12px; letter-spacing: .06em; color: #8D8D8D; white-space: nowrap;">{{ role.dates }}</span>
           </button>
-          <div style="{{ role.body }}">
+          <div id="{{ role.panelId }}" style="{{ role.body }}">
             <div style="min-height: 0; overflow: hidden;">
               <p style="margin: 0; padding: 0 2px 24px; max-width: 640px; font-size: 13.5px; line-height: 1.6; color: #6E6E6E; letter-spacing: -0.1px;">{{ role.blurb }}</p>
             </div>
@@ -445,7 +458,7 @@
     </div>
   </section>
 </div>
-
+</main>
 
 <footer style="position: relative; width: 100%; margin-top: 112px; overflow: hidden; user-select: none;">
   <div style="max-width: 1030px; margin: 0 auto; padding: 0 32px 10px; display: flex; align-items: baseline; gap: 12px;">
@@ -557,10 +570,11 @@ const STACK = [
 ];
 
 class Component extends DCLogic {
-  state = { mail: "Copy email", nav: 0, hover: -1, openRole: 0, mobileNavOpen: false, galleryOn: false };
+  state = { mail: "Copy email", nav: 0, hover: -1, openRole: 0, mobileNavOpen: false, galleryOn: false, mailFailed: false };
   track = React.createRef();
   track2 = React.createRef();
   mail = React.createRef();
+  navBtn = React.createRef();
   pg = React.createRef();
   grid = React.createRef();
   cur = React.createRef();
@@ -994,6 +1008,20 @@ class Component extends DCLogic {
     this.syncAnim();
     document.addEventListener("visibilitychange", this.syncAnim);
 
+    // mobile menu: Escape closes and returns focus to the toggle; a tap outside the header closes it
+    this.onNavKey = (e) => {
+      if (e.key !== "Escape" || !this.state.mobileNavOpen) return;
+      this.setState({ mobileNavOpen: false });
+      if (this.navBtn.current) this.navBtn.current.focus();
+    };
+    this.onNavDown = (e) => {
+      if (!this.state.mobileNavOpen) return;
+      const header = this.navBtn.current && this.navBtn.current.closest("header");
+      if (header && !header.contains(e.target)) this.setState({ mobileNavOpen: false });
+    };
+    document.addEventListener("keydown", this.onNavKey);
+    document.addEventListener("pointerdown", this.onNavDown);
+
     // load gallery images only when the gallery is within ~1.5 screens of the viewport
     const gal = document.getElementById("gallery");
     if (gal && "IntersectionObserver" in window) {
@@ -1019,6 +1047,8 @@ class Component extends DCLogic {
     window.removeEventListener("scroll", this.onScroll);
     window.removeEventListener("scroll", this.scan);
     document.removeEventListener("visibilitychange", this.syncAnim);
+    document.removeEventListener("keydown", this.onNavKey);
+    document.removeEventListener("pointerdown", this.onNavDown);
     if (this.pgRaf) cancelAnimationFrame(this.pgRaf);
     if (this.gridRaf) cancelAnimationFrame(this.gridRaf);
     window.removeEventListener("pointermove", this.gridMove);
@@ -1112,12 +1142,20 @@ class Component extends DCLogic {
     requestAnimationFrame(step);
   };
 
+  // Only report success once the clipboard write has actually resolved. On failure the button
+  // shows the address (selectable) and a mailto: link appears next to it; no auto-reset.
   copyEmail = () => {
     const addr = "rhnsh26@gmail.com";
-    try { navigator.clipboard.writeText(addr); } catch (e) {}
-    this.setState({ mail: "Copied" });
     clearTimeout(this.mailTimer);
-    this.mailTimer = setTimeout(() => this.setState({ mail: "Copy email" }), 1600);
+    const done = () => {
+      this.setState({ mail: "Email copied", mailFailed: false });
+      this.mailTimer = setTimeout(() => this.setState({ mail: "Copy email" }), 1600);
+    };
+    const fail = () => this.setState({ mail: addr, mailFailed: true });
+    try {
+      if (!navigator.clipboard || !navigator.clipboard.writeText) { fail(); return; }
+      navigator.clipboard.writeText(addr).then(done, fail);
+    } catch (e) { fail(); }
   };
 
   renderVals() {
@@ -1160,6 +1198,8 @@ class Component extends DCLogic {
         const open = this.state.openRole === i;
         return Object.assign({}, r, {
           onToggle: () => this.setState(s => ({ openRole: s.openRole === i ? -1 : i })),
+          expanded: open ? "true" : "false",
+          panelId: "role-panel-" + i,
           arrow: "transition:transform .3s ease;transform:rotate(" + (open ? "180deg" : "0deg") + ");flex-shrink:0;",
           body: "display:grid;grid-template-rows:" + (open ? "1fr" : "0fr") + ";transition:grid-template-rows .34s ease;overflow:hidden;"
         });
@@ -1180,8 +1220,11 @@ class Component extends DCLogic {
       toggleMobileNav: this.toggleMobileNav,
       closeMobileNav: this.closeMobileNav,
       mailLabel: this.state.mail,
-      mailBtnClass: this.state.mail === "Copied" ? "mail-pulse" : "",
+      mailBtnClass: this.state.mail === "Email copied" ? "mail-pulse" : "",
+      mailFailed: !!this.state.mailFailed,
+      mailStatus: this.state.mail === "Copy email" ? "" : this.state.mail,
       mailRef: this.mail,
+      navBtnRef: this.navBtn,
       copyEmail: this.copyEmail,
       trackRef: this.track,
       curRef: this.cur,

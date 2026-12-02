@@ -17,7 +17,7 @@ Or drag the folder onto vercel.com/new.
 - `*.dc.html` — the five pages
 - `support.js`, `image-slot.js`, `click-effects.jsx` — runtime files the pages load
 - `assets/` — case-study imagery (WebP) and the CV PDF
-- `uploads/Design Gallery/` — gallery images used on the home page
+- `assets/gallery/` — compressed WebP copies of the Design gallery images used on the home page
 - `_ds/` — design-system stylesheet and bundle
 - `index.html`, `vercel.json`
 

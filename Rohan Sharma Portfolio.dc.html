@@ -460,17 +460,8 @@
 </div>
 </main>
 
-<footer style="position: relative; width: 100%; margin-top: 112px; overflow: hidden; user-select: none;">
-  <div style="max-width: 1030px; margin: 0 auto; padding: 0 32px 10px; display: flex; align-items: baseline; gap: 12px;">
-    <h2 style="margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -0.7px;">My stack</h2>
-    <span style="font-family: 'Caveat', cursive; font-size: 21px; color: #737373;">drag them around</span>
-  </div>
-  <canvas ref="{{ pgRef }}" style="display: block; width: 100%; height: 320px; touch-action: none; border-bottom: 1px solid #ECECEC;"></canvas>
-  <div style="display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 22px 24px 44px;">
-    <div style="display: flex; align-items: center; gap: 20px; font-size: 13px; color: #737373;">
-      <span style="display: flex; align-items: center; gap: 8px;"><span style="width: 26px; height: 16px; border-radius: 100px; background: #E4DCFB;"></span>Filled ones follow your cursor</span>
-      <span style="display: flex; align-items: center; gap: 8px;"><span style="width: 26px; height: 16px; border-radius: 100px; background: #fff; border: 2px solid #E4DCFB;"></span>Outlined ones run from it</span>
-    </div>
+<footer style="width: 100%; margin-top: 112px;">
+  <div style="display: flex; justify-content: center; padding: 22px 24px 44px; border-top: 1px solid #ECECEC;">
     <p style="margin: 0; font-size: 14px; color: #737373; text-align: center;">Designed and built by Rohan Sharma.</p>
   </div>
 </footer>
@@ -549,34 +540,12 @@ const ROLES = [
 const TAGS_A = ["Product thinking", "Interaction design", "User research", "Usability testing"];
 const TAGS_B = ["Design to code", "Motion and micro-interactions", "AI-led experiences", "Interface clarity", "Storytelling"];
 
-// slug "" = no icon on cdn.simpleicons.org (requests 404 and logged console errors); the pill shows its letter instead.
-const STACK = [
-  { name: "Figma", slug: "figma" },
-  { name: "Framer", slug: "framer" },
-  { name: "HTML", slug: "html5" },
-  { name: "CSS", slug: "css" },
-  { name: "JavaScript", slug: "javascript" },
-  { name: "Claude", slug: "claude" },
-  { name: "Codex", slug: "" },
-  { name: "ChatGPT", slug: "" },
-  { name: "Higgsfield", slug: "" },
-  { name: "Lovable", slug: "" },
-  { name: "Mobbin", slug: "" },
-  { name: "Photoshop", slug: "" },
-  { name: "Illustrator", slug: "" },
-  { name: "LottieFiles", slug: "lottiefiles" },
-  { name: "Jitter", slug: "" },
-  { name: "GitHub", slug: "github" },
-  { name: "Vercel", slug: "vercel" },
-];
-
 class Component extends DCLogic {
   state = { mail: "Copy email", nav: 0, hover: -1, openRole: 0, mobileNavOpen: false, galleryOn: false, mailFailed: false };
   track = React.createRef();
   track2 = React.createRef();
   mail = React.createRef();
   navBtn = React.createRef();
-  pg = React.createRef();
   grid = React.createRef();
   cur = React.createRef();
 
@@ -669,299 +638,8 @@ class Component extends DCLogic {
     return "display:flex;align-items:center;overflow:hidden;transition:width .22s ease,opacity .22s ease;width:" + (on ? "15px" : "0px") + ";opacity:" + (on ? "1" : "0") + ";";
   }
 
-  // ---- gravity pills: capsule colliders + impulse solver (ported from the old portfolio) ----
-  initPills() {
-    this.bodies = [];
-    this.pgLive = false;
-    this.grab = null;
-    this.pw = 0; this.ph = 0;
-
-    const frame = () => {
-      this.pgRaf = requestAnimationFrame(frame);
-      const c = this.pg.current;
-      if (!c || !c.isConnected) return;
-      try {
-        const r = c.getBoundingClientRect();
-        if (!r.width || !r.height) return;
-        if (r.width !== this.pw || r.height !== this.ph || c !== this.pgNode) {
-          const before = this.pw;
-          const dpr = Math.min(window.devicePixelRatio || 1, 2);
-          c.width = Math.round(r.width * dpr);
-          c.height = Math.round(r.height * dpr);
-          this.pgx = c.getContext("2d");
-          this.pgx.setTransform(dpr, 0, 0, dpr, 0, 0);
-          this.pw = r.width; this.ph = r.height;
-          this.pgNode = c;
-          if (before && this.bodies.length) this.bodies.forEach(b => { b.x = Math.min(b.x * (this.pw / before), this.pw - 30); b.asleep = false; });
-        }
-        if (!this.pgLive) {
-          const vh = window.innerHeight || 800;
-          if (r.top < vh * 0.92) {
-            this.pgLive = true;
-            this.buildBodies();
-            this.lastScrollY = window.scrollY;
-          } else return;
-        }
-        const sy = window.scrollY;
-        if (this.lastScrollY != null) this.scrollKick = (this.scrollKick || 0) + (sy - this.lastScrollY);
-        this.lastScrollY = sy;
-        this.pgStep(0.5);
-        this.pgStep(0.5);
-        this.pgDraw();
-      } catch (err) { console.error("pills", err); cancelAnimationFrame(this.pgRaf); }
-    };
-    frame();
-
-    const at = (e) => {
-      const c = this.pg.current;
-      if (!c) return null;
-      const r = c.getBoundingClientRect();
-      const p = { x: e.clientX - r.left, y: e.clientY - r.top };
-      return (p.x < 0 || p.y < 0 || p.x > r.width || p.y > r.height) ? null : p;
-    };
-    this.pgDown = (e) => {
-      const p = at(e);
-      if (!p) return;
-      for (let i = this.bodies.length - 1; i >= 0; i--) {
-        const b = this.bodies[i];
-        for (const s of this.subs(b)) {
-          if (Math.hypot(p.x - s.x, p.y - s.y) < s.r + 5) {
-            b.sleep = 0; b.asleep = false;
-            const ca = Math.cos(-b.a), sa = Math.sin(-b.a);
-            const dx = p.x - b.x, dy = p.y - b.y;
-            this.grab = { b: b, ox: dx * ca - dy * sa, oy: dx * sa + dy * ca };
-            this.ptr = p;
-            e.preventDefault();
-            return;
-          }
-        }
-      }
-    };
-    this.pgMove = (e) => {
-      const c = this.pg.current; if (!c) return;
-      const r = c.getBoundingClientRect();
-      const p = { x: e.clientX - r.left, y: e.clientY - r.top };
-      if (this.grab) this.ptr = p;
-      this.hoverP = (p.x > -60 && p.y > -60 && p.x < r.width + 60 && p.y < r.height + 60) ? p : null;
-    };
-    this.pgUp = () => { this.grab = null; };
-    window.addEventListener("pointerdown", this.pgDown);
-    window.addEventListener("pointermove", this.pgMove, { passive: true });
-    window.addEventListener("pointerup", this.pgUp);
-    window.addEventListener("pointercancel", this.pgUp);
-  }
-
-  buildBodies() {
-    const defs = [];
-    const COLORS = ["#FBC7D7", "#F7C9E8", "#B6F9CE", "#C6F3EE", "#E4DCFB", "#FFE3BC", "#FFD9E4", "#D2FBE3", "#EFE7FD"];
-    let k = 0;
-    STACK.forEach((t) => {
-      defs.push({ label: t.name, w: 30 + t.name.length * 8.2, h: 42, attract: k % 2 === 0, color: COLORS[k % COLORS.length], icon: false }); k++;
-      defs.push({ def: t, letter: t.name[0], w: 46, h: 46, attract: k % 2 === 0, color: COLORS[k % COLORS.length], icon: true }); k++;
-    });
-    for (let i = defs.length - 1; i > 0; i--) { const j = (Math.random() * (i + 1)) | 0; const t = defs[i]; defs[i] = defs[j]; defs[j] = t; }
-    this.bodies = defs.map((d, i) => {
-      const m = (d.w * d.h) / 6400;
-      return Object.assign({}, d, {
-        x: 80 + Math.random() * Math.max(60, this.pw - 200),
-        y: -60 - Math.random() * 220 - i * 14,
-        vx: (Math.random() - 0.5) * 1.2, vy: 0,
-        a: (Math.random() - 0.5) * 0.8, av: (Math.random() - 0.5) * 0.05,
-        m: m, im: 1 / m, ii: 1 / (m * (d.w * d.w + d.h * d.h) / 12),
-        sleep: 0, asleep: false
-      });
-    });
-    STACK.forEach((t) => this.loadIcon(t));
-  }
-
-  loadIcon(t) {
-    if (!t.slug || t.img || t._tried) return;
-    t._tried = true;
-    fetch("https://cdn.simpleicons.org/" + t.slug)
-      .then((r) => r.ok ? r.text() : Promise.reject())
-      .then((svg) => {
-        if (!/\bwidth=/.test(svg)) svg = svg.replace("<svg", '<svg width="40" height="40"');
-        const img = new Image();
-        img.onload = () => { t.img = img; };
-        img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
-      })
-      .catch(() => {});
-  }
-
-  subs(b) {
-    const ca = Math.cos(b.a), sa = Math.sin(b.a);
-    const out = [];
-    const push = (ox, oy, r) => out.push({ x: b.x + ox * ca - oy * sa, y: b.y + ox * sa + oy * ca, r: r });
-    const r = b.h * 0.5, span = (b.w - r * 2) / 2;
-    const n = Math.max(2, Math.ceil((span * 2) / (r * 0.7)) + 1);
-    for (let i = 0; i < n; i++) push(-span + (span * 2 * i) / (n - 1), 0, r);
-    return out;
-  }
-
-  pgStep(h) {
-    const bs = this.bodies; if (!bs || !bs.length) return;
-    const G = 0.032, REST = 0.12, FRIC = 0.5;
-    h = h || 1;
-
-    if (this.grab && this.ptr) {
-      const g = this.grab, b = g.b;
-      const ca = Math.cos(b.a), sa = Math.sin(b.a);
-      const wx = b.x + g.ox * ca - g.oy * sa, wy = b.y + g.ox * sa + g.oy * ca;
-      const fx = (this.ptr.x - wx) * 0.11, fy = (this.ptr.y - wy) * 0.11;
-      b.vx = b.vx * 0.66 + fx; b.vy = b.vy * 0.66 + fy;
-      b.av = b.av * 0.74 + ((wx - b.x) * fy - (wy - b.y) * fx) * b.ii * 0.6;
-      b.asleep = false; b.sleep = 0;
-    }
-
-    if (this.scrollKick) {
-      const k = Math.max(-70, Math.min(70, this.scrollKick)) * 0.03 * h;
-      for (const b of bs) { b.vy += k; b.av += (Math.random() - 0.5) * Math.abs(k) * 0.004; b.asleep = false; b.sleep = 0; }
-      this.scrollKick *= 0.5;
-      if (Math.abs(this.scrollKick) < 0.4) this.scrollKick = 0;
-    }
-
-    const hp = this.hoverP;
-    if (hp && !this.grab) {
-      const R = 116;
-      for (const b of bs) {
-        const dx = b.x - hp.x, dy = b.y - hp.y;
-        const d = Math.hypot(dx, dy);
-        if (d > R || d < 0.001) continue;
-        const f = (1 - d / R) * 0.34 * h * (b.attract ? -0.9 : 1);
-        b.vx += (dx / d) * f; b.vy += (dy / d) * f;
-        b.av += (dx / d) * f * 0.012;
-        b.asleep = false; b.sleep = 0;
-      }
-    }
-
-    for (const b of bs) {
-      if (b.asleep && b !== (this.grab && this.grab.b)) continue;
-      b.vy += G * h;
-      const damp = Math.pow(0.986, h);
-      b.vx *= damp; b.vy *= damp; b.av *= Math.pow(0.96, h);
-      const sp = Math.hypot(b.vx, b.vy);
-      if (sp > 2.4) { b.vx = (b.vx / sp) * 2.4; b.vy = (b.vy / sp) * 2.4; }
-      b.av = Math.max(-0.12, Math.min(0.12, b.av));
-      b.x += b.vx * h; b.y += b.vy * h; b.a += b.av * h;
-    }
-
-    const wake = (b, j) => { if (j > 0.9) { b.asleep = false; b.sleep = 0; } };
-
-    for (let pass = 0; pass < 4; pass++) {
-      for (const b of bs) {
-        if (b.asleep) continue;
-        for (const s of this.subs(b)) {
-          const hit = (nx, ny, pen) => {
-            if (pen <= 0) return;
-            b.x += nx * pen * 0.8; b.y += ny * pen * 0.8;
-            const rx = s.x - b.x, ry = s.y - b.y;
-            const vpx = b.vx - b.av * ry, vpy = b.vy + b.av * rx;
-            const vn = vpx * nx + vpy * ny;
-            if (vn > 0) return;
-            const rn = rx * ny - ry * nx;
-            const jn = -(1 + REST) * vn / (b.im + rn * rn * b.ii);
-            b.vx += jn * nx * b.im; b.vy += jn * ny * b.im; b.av += rn * jn * b.ii;
-            const tx = -ny, ty = nx;
-            let vt = (b.vx - b.av * ry) * tx + (b.vy + b.av * rx) * ty;
-            const rt = rx * ty - ry * tx;
-            let jt = -vt / (b.im + rt * rt * b.ii);
-            const max = jn * FRIC;
-            jt = Math.max(-max, Math.min(max, jt));
-            b.vx += jt * tx * b.im; b.vy += jt * ty * b.im; b.av += rt * jt * b.ii;
-          };
-          hit(0, -1, s.y + s.r - this.ph);
-          hit(1, 0, s.r - s.x);
-          hit(-1, 0, s.x + s.r - this.pw);
-        }
-      }
-      for (let i = 0; i < bs.length; i++) {
-        for (let k = i + 1; k < bs.length; k++) {
-          const A = bs[i], B = bs[k];
-          if (Math.abs(A.x - B.x) > 220 || Math.abs(A.y - B.y) > 160) continue;
-          const frozen = A.asleep && B.asleep;
-          if (frozen && pass > 0) continue;
-          for (const sa2 of this.subs(A)) for (const sb of this.subs(B)) {
-            let nx = sb.x - sa2.x, ny = sb.y - sa2.y;
-            let d = Math.hypot(nx, ny) || 0.001;
-            const pen = sa2.r + sb.r - d;
-            if (pen <= 0) continue;
-            nx /= d; ny /= d;
-            const tot = A.im + B.im;
-            A.x -= nx * pen * (A.im / tot) * 0.7; A.y -= ny * pen * (A.im / tot) * 0.7;
-            B.x += nx * pen * (B.im / tot) * 0.7; B.y += ny * pen * (B.im / tot) * 0.7;
-            if (pen > 0.8) { A.pen = true; B.pen = true; }
-            if (frozen) continue;
-            const rax = sa2.x - A.x, ray = sa2.y - A.y, rbx = sb.x - B.x, rby = sb.y - B.y;
-            const vx = (B.vx - B.av * rby) - (A.vx - A.av * ray);
-            const vy = (B.vy + B.av * rbx) - (A.vy + A.av * rax);
-            const vn = vx * nx + vy * ny;
-            if (vn > 0) continue;
-            const ran = rax * ny - ray * nx, rbn = rbx * ny - rby * nx;
-            const jn = -(1 + REST) * vn / (A.im + B.im + ran * ran * A.ii + rbn * rbn * B.ii);
-            A.vx -= jn * nx * A.im; A.vy -= jn * ny * A.im; A.av -= ran * jn * A.ii;
-            B.vx += jn * nx * B.im; B.vy += jn * ny * B.im; B.av += rbn * jn * B.ii;
-            const tx = -ny, ty = nx;
-            const vt = vx * tx + vy * ty;
-            const rat = rax * ty - ray * tx, rbt = rbx * ty - rby * tx;
-            let jt = -vt / (A.im + B.im + rat * rat * A.ii + rbt * rbt * B.ii);
-            const max = Math.abs(jn) * FRIC;
-            jt = Math.max(-max, Math.min(max, jt));
-            A.vx -= jt * tx * A.im; A.vy -= jt * ty * A.im; A.av -= rat * jt * A.ii;
-            B.vx += jt * tx * B.im; B.vy += jt * ty * B.im; B.av += rbt * jt * B.ii;
-            wake(A, Math.abs(jn)); wake(B, Math.abs(jn));
-          }
-        }
-      }
-    }
-
-    for (const b of bs) {
-      if (b.pen) { b.sleep = 0; b.pen = false; }
-      if (b.y > this.ph + 140 || b.x < -180 || b.x > this.pw + 180) {
-        b.x = 80 + Math.random() * Math.max(60, this.pw - 200);
-        b.y = -70; b.vx = 0; b.vy = 0; b.av = (Math.random() - 0.5) * 0.05; b.sleep = 0; b.asleep = false;
-      }
-      if (Math.hypot(b.vx, b.vy) < 0.14 && Math.abs(b.av) < 0.006) { if (++b.sleep > 55) { b.asleep = true; b.vx = b.vy = b.av = 0; } }
-      else b.sleep = 0;
-    }
-  }
-
-  pgDraw() {
-    const x = this.pgx; if (!x) return;
-    x.clearRect(0, 0, this.pw, this.ph);
-    for (const b of this.bodies) {
-      x.save();
-      x.translate(b.x, b.y); x.rotate(b.a);
-      if (b.icon) {
-        x.fillStyle = b.attract ? b.color : "#FFFFFF";
-        x.strokeStyle = b.attract ? "transparent" : b.color; x.lineWidth = 2;
-        x.beginPath(); x.arc(0, 0, b.w / 2, 0, Math.PI * 2); x.fill();
-        if (!b.attract) x.stroke();
-        if (b.def && b.def.img) {
-          const s = 24; x.drawImage(b.def.img, -s / 2, -s / 2, s, s);
-        } else {
-          x.fillStyle = "#171717";
-          x.font = "600 18px Onest, sans-serif";
-          x.textAlign = "center"; x.textBaseline = "middle";
-          x.fillText(b.letter, 0, 1);
-        }
-      } else {
-        x.fillStyle = b.attract ? b.color : "#FFFFFF";
-        x.strokeStyle = b.attract ? "transparent" : b.color;
-        x.lineWidth = 2;
-        x.beginPath(); x.roundRect(-b.w / 2, -b.h / 2, b.w, b.h, b.h / 2); x.fill();
-        if (!b.attract) x.stroke();
-        x.fillStyle = "#171717";
-        x.font = "500 15px Onest, sans-serif";
-        x.textAlign = "center"; x.textBaseline = "middle";
-        x.fillText(b.label, 0, 1);
-      }
-      x.restore();
-    }
-  }
-
   componentDidMount() {
     this.initGrid();
-    this.initPills();
     this.initMarquee();
     this.initTilt();
     this.initCursor();
@@ -1050,13 +728,8 @@ class Component extends DCLogic {
     document.removeEventListener("visibilitychange", this.syncAnim);
     document.removeEventListener("keydown", this.onNavKey);
     document.removeEventListener("pointerdown", this.onNavDown);
-    if (this.pgRaf) cancelAnimationFrame(this.pgRaf);
     if (this.gridRaf) cancelAnimationFrame(this.gridRaf);
     window.removeEventListener("pointermove", this.gridMove);
-    window.removeEventListener("pointerdown", this.pgDown);
-    window.removeEventListener("pointermove", this.pgMove);
-    window.removeEventListener("pointerup", this.pgUp);
-    window.removeEventListener("pointercancel", this.pgUp);
   }
 
   marqueeHovered = false;
@@ -1206,7 +879,6 @@ class Component extends DCLogic {
         });
       }),
       tools: TAGS_A.concat(TAGS_B),
-      pgRef: this.pg,
       gridRef: this.grid,
       chipStyle: "position:absolute;top:5px;left:5px;width:104px;height:38px;border-radius:100px;background:#fff;box-shadow:0 1px 3px rgba(23,23,23,.09);transition:transform .34s cubic-bezier(.22,1,.36,1);transform:translateX(" + this.state.nav * 104 + "px);",
       ico0: this.ico(0), ico1: this.ico(1), ico2: this.ico(2),

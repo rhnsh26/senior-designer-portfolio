@@ -50,9 +50,11 @@ Vercel project → Settings → Domains → add your domain, then point its DNS 
 │   ├── examarena/                  ExamArena app screens
 │   ├── uniqlo/                     Uniqlo audit boards (WebP)
 │   ├── zone/                        Zone case study screens
+│   ├── gallery/                    Design gallery images (WebP)
+│   ├── og-*.jpg                    link-preview images (temporary)
 │   └── Rohan-Sharma-CV.pdf
 ├── _ds/                            design system tokens + bundle
-└── uploads/Design Gallery/         gallery images read at runtime
+└── uploads/                        uncompressed originals (not loaded by the site)
 ```
 
 `.gitignore` keeps the rest of `uploads/` out of the repo — those are the uncompressed originals, roughly 30 MB, and the site loads the compressed copies from `assets/` instead.
@@ -61,4 +63,4 @@ Vercel project → Settings → Domains → add your domain, then point its DNS 
 
 - External dependencies are loaded from CDNs at runtime: Google Fonts (Onest, Caveat) and GSAP 3.12.5. No package installs.
 - Uniqlo audit images are WebP at quality 0.90–0.92, ~1.1 MB total.
-- The homepage's featured cards currently link to Zone and WBL only. ExamArena and Uniqlo exist as pages but aren't surfaced from the homepage yet.
+- The homepage features Zone and WBL, and links ExamArena under "More case studies". The Uniqlo audit page stays at `/uniqlo` but isn't linked from the homepage.

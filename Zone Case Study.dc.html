@@ -36,6 +36,7 @@
   * { box-sizing: border-box; }
   a { color: #171717; text-decoration: none; }
   a:hover { color: #E11D64; }
+  :focus-visible { outline: 2px solid #E11D64; outline-offset: 2px; }
   ::selection { background: #171717; color: #fff; }
   @keyframes cs-rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
   .skip-link { position: fixed; top: 12px; left: 12px; z-index: 10000; padding: 12px 18px; border-radius: 100px; background: #171717; color: #fff; font-size: 15px; font-weight: 500; transform: translateY(-160%); transition: transform .2s ease; }
@@ -73,19 +74,19 @@
 
     <dl style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1px; margin: 40px 0 0; padding: 0; background: #E9E9E9; border-radius: 18px; overflow: hidden;">
       <div style="padding: 20px 22px; background: #fff;">
-        <dt style="margin: 0 0 6px; font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; color: #A0A0A0;">Role</dt>
+        <dt style="margin: 0 0 6px; font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; color: #737373;">Role</dt>
         <dd style="margin: 0; font-size: 15px; font-weight: 500; letter-spacing: -0.2px; color: #171717;">Sole Product Designer</dd>
       </div>
       <div style="padding: 20px 22px; background: #fff;">
-        <dt style="margin: 0 0 6px; font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; color: #A0A0A0;">Scope</dt>
+        <dt style="margin: 0 0 6px; font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; color: #737373;">Scope</dt>
         <dd style="margin: 0; font-size: 15px; font-weight: 500; letter-spacing: -0.2px; color: #171717;">Research, UX, UI, design system</dd>
       </div>
       <div style="padding: 20px 22px; background: #fff;">
-        <dt style="margin: 0 0 6px; font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; color: #A0A0A0;">Platform</dt>
+        <dt style="margin: 0 0 6px; font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; color: #737373;">Platform</dt>
         <dd style="margin: 0; font-size: 15px; font-weight: 500; letter-spacing: -0.2px; color: #171717;">Web · Algorand · BNB Chain</dd>
       </div>
       <div style="padding: 20px 22px; background: #fff;">
-        <dt style="margin: 0 0 6px; font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; color: #A0A0A0;">Team</dt>
+        <dt style="margin: 0 0 6px; font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; color: #737373;">Team</dt>
         <dd style="margin: 0; font-size: 15px; font-weight: 500; letter-spacing: -0.2px; color: #171717;">1 PM, CMO, Engineering Team</dd>
       </div>
     </dl>
@@ -102,7 +103,7 @@
 
   <!-- 01 CONTEXT -->
   <section style="padding: 84px 0 0;">
-    <p style="margin: 0 0 22px; font-size: 13px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: #A0A0A0;">01 — Context</p>
+    <p style="margin: 0 0 22px; font-size: 13px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: #737373;">01 — Context</p>
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 40px;">
       <h2 style="margin: 0; font-size: clamp(22px, 3vw, 30px); line-height: 1.2; font-weight: 500; letter-spacing: -1.1px; color: #171717; text-wrap: pretty;">Web3 games made players learn finance before they were allowed to have fun.</h2>
       <div>
@@ -113,14 +114,14 @@
 
   <!-- 02 RESEARCH + CHALLENGES -->
   <section style="padding: 56px 0 0;">
-    <p style="margin: 0 0 22px; font-size: 13px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: #A0A0A0;">02 — What research told us</p>
+    <p style="margin: 0 0 22px; font-size: 13px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: #737373;">02 — What research told us</p>
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px;">
       <div style="padding: 20px 20px; border-radius: 16px; background: #F7F7F7;">
         <p style="margin: 0 0 6px; font-size: 26px; font-weight: 600; letter-spacing: -1px; color: #171717;">70%</p>
         <p style="margin: 0; font-size: 14px; line-height: 1.5; color: #6E6E6E;">played on mobile, mostly aged 18–25 — mobile-first, not adapted down.</p>
       </div>
       <div style="padding: 20px 20px; border-radius: 16px; background: #F7F7F7;">
-        <p style="margin: 0 0 6px; font-size: 26px; font-weight: 600; letter-spacing: -1px; color: #171717;">30<span style="font-size:15px;font-weight:500;color:#8D8D8D;"> min</span></p>
+        <p style="margin: 0 0 6px; font-size: 26px; font-weight: 600; letter-spacing: -1px; color: #171717;">30<span style="font-size:15px;font-weight:500;color:#6E6E6E;"> min</span></p>
         <p style="margin: 0; font-size: 14px; line-height: 1.5; color: #6E6E6E;">average session — but trust collapsed with cheap UI and ads.</p>
       </div>
       <div style="padding: 20px 20px; border-radius: 16px; background: #F7F7F7;">
@@ -141,20 +142,20 @@
 
   <!-- JOURNEY HEADER -->
   <section style="padding: 92px 0 0;">
-    <p style="margin: 0 0 10px; font-size: 13px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: #A0A0A0;">The design journey</p>
+    <p style="margin: 0 0 10px; font-size: 13px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: #737373;">The design journey</p>
     <h2 style="margin: 0; max-width: 640px; font-size: clamp(24px, 3.2vw, 34px); line-height: 1.12; font-weight: 500; letter-spacing: -1.3px; color: #171717; text-wrap: pretty;">Four versions, each shaped by what players told us.</h2>
   </section>
 
   <!-- VERSION 1 -->
   <section style="padding: 46px 0 0;">
     <div style="display: inline-flex; align-items: center; gap: 8px; height: 28px; padding: 0 13px; margin: 0 0 18px; border-radius: 100px; background: #FEF0C4;">
-      <span style="font-size: 12px; font-weight: 600; letter-spacing: -0.1px; color: #8A6A00;">Version 1 · The launch</span>
+      <span style="font-size: 12px; font-weight: 600; letter-spacing: -0.1px; color: #856600;">Version 1 · The launch</span>
     </div>
     <div style="display: flex; gap: 16px; flex-wrap: wrap;">
       <div style="flex: 1 1 380px; height: clamp(280px, 32vw, 360px); background: #000; border-radius: 16px; overflow: hidden; display: grid; place-items: center;"><img src="assets/zone/pdf-01.webp" alt="Zone V1 web home" data-zoom="" loading="lazy" style="width: 100%; height: 100%; object-fit: contain; display: block;"></div>
       <div style="flex: 0 0 190px; height: clamp(280px, 32vw, 360px); background: #000; border-radius: 16px; overflow: hidden; display: grid; place-items: center;"><img src="assets/zone/pdf-04.webp" alt="Zone V1 mobile home" data-zoom="" loading="lazy" style="width: 100%; height: 100%; object-fit: contain; display: block;"></div>
     </div>
-    <p style="margin: 10px 2px 0; font-size: 12.5px; color: #8D8D8D;">Web and mobile — the catalogue is the homepage, with live pool timers on every card.</p>
+    <p style="margin: 10px 2px 0; font-size: 12.5px; color: #737373;">Web and mobile — the catalogue is the homepage, with live pool timers on every card.</p>
 
     <div style="margin-top: 26px; padding: 22px 24px; border-radius: 18px; background: #F7F7F7;">
       <p style="margin: 0 0 12px; font-size: 11px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: #171717;">What we did</p>
@@ -168,7 +169,7 @@
 
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin-top: 14px;">
       <div style="padding: 20px 22px; border-radius: 16px; background: #FBF6EC;">
-        <p style="margin: 0 0 10px; font-size: 11px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: #C98A00;">Feedback</p>
+        <p style="margin: 0 0 10px; font-size: 11px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: #856600;">Feedback</p>
         <ul style="margin: 0; padding: 0; list-style: none; display: grid; gap: 8px;">
           <li style="display:grid;grid-template-columns:14px 1fr;gap:9px;font-size:13.5px;line-height:1.5;color:#5A5A5A;"><span style="color:#C98A00;">•</span><span>Players couldn't tell what "Battleground" and "Top Gun" meant, so they hesitated to pick a mode.</span></li>
           <li style="display:grid;grid-template-columns:14px 1fr;gap:9px;font-size:13.5px;line-height:1.5;color:#5A5A5A;"><span style="color:#C98A00;">•</span><span>International players hit language and currency barriers — values in ALGO meant nothing to them.</span></li>
@@ -177,7 +178,7 @@
         </ul>
       </div>
       <div style="padding: 20px 22px; border-radius: 16px; background: #FBEAEE;">
-        <p style="margin: 0 0 10px; font-size: 11px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: #E11D64;">Solution</p>
+        <p style="margin: 0 0 10px; font-size: 11px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: #B01048;">Solution</p>
         <ul style="margin: 0; padding: 0; list-style: none; display: grid; gap: 8px;">
           <li style="display:grid;grid-template-columns:14px 1fr;gap:9px;font-size:13.5px;line-height:1.5;color:#5A5A5A;"><span style="color:#E11D64;">•</span><span>Rather than patch V1, I redesigned onboarding and the whole catalogue end-to-end and shipped it as Version 2, below.</span></li>
         </ul>
@@ -191,7 +192,7 @@
       </div>
     </div>
 
-    <p style="margin: 26px 0 12px; font-size: 12px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: #A0A0A0;">More screens</p>
+    <p style="margin: 26px 0 12px; font-size: 12px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: #737373;">More screens</p>
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px;">
       <div><div style="display:grid;place-items:center;background:#000;border-radius:14px;overflow:hidden;aspect-ratio:4/3;"><img src="assets/zone/pdf-02.webp" alt="Team Battle entry" data-zoom="" loading="lazy" style="width:100%;height:100%;object-fit:contain;display:block;"></div><p style="margin:9px 2px 0;font-size:13px;line-height:1.45;color:#6E6E6E;"><span style="color:#E11D64;font-weight:600;">↳ Team Battle entry</span> — the on-chain payment shown in plain language, with the player's balance visible before they commit.</p></div>
       <div><div style="display:grid;place-items:center;background:#000;border-radius:14px;overflow:hidden;aspect-ratio:4/3;"><img src="assets/zone/pdf-03.webp" alt="Solo Challenge entry" data-zoom="" loading="lazy" style="width:100%;height:100%;object-fit:contain;display:block;"></div><p style="margin:9px 2px 0;font-size:13px;line-height:1.45;color:#6E6E6E;"><span style="color:#E11D64;font-weight:600;">↳ Solo Challenge entry</span> — a fixed prize pool and one clear "Sign Transaction" action, so the cost and reward are obvious.</p></div>
@@ -201,13 +202,13 @@
   <!-- VERSION 2 -->
   <section style="padding: 74px 0 0;">
     <div style="display: inline-flex; align-items: center; gap: 8px; height: 28px; padding: 0 13px; margin: 0 0 18px; border-radius: 100px; background: #FEF0C4;">
-      <span style="font-size: 12px; font-weight: 600; letter-spacing: -0.1px; color: #8A6A00;">Version 2 · Redesign &amp; ecosystem</span>
+      <span style="font-size: 12px; font-weight: 600; letter-spacing: -0.1px; color: #856600;">Version 2 · Redesign &amp; ecosystem</span>
     </div>
     <div style="display: flex; gap: 16px; flex-wrap: wrap;">
       <div style="flex: 1 1 380px; height: clamp(280px, 32vw, 360px); background: #000; border-radius: 16px; overflow: hidden; display: grid; place-items: center;"><img src="assets/zone/pdf-05.webp" alt="V2 PlayFi League web home" data-zoom="" loading="lazy" style="width: 100%; height: 100%; object-fit: contain; display: block;"></div>
       <div style="flex: 0 0 190px; height: clamp(280px, 32vw, 360px); background: #000; border-radius: 16px; overflow: hidden; display: grid; place-items: center;"><img src="assets/zone/pdf-06.webp" alt="V2 PlayFi League mobile home" data-zoom="" loading="lazy" style="width: 100%; height: 100%; object-fit: contain; display: block;"></div>
     </div>
-    <p style="margin: 10px 2px 0; font-size: 12.5px; color: #8D8D8D;">Web and mobile — the redesigned home, anchored by the PlayFi League and a cleaner catalogue.</p>
+    <p style="margin: 10px 2px 0; font-size: 12.5px; color: #737373;">Web and mobile — the redesigned home, anchored by the PlayFi League and a cleaner catalogue.</p>
 
     <div style="margin-top: 26px; padding: 22px 24px; border-radius: 18px; background: #F7F7F7;">
       <p style="margin: 0 0 12px; font-size: 11px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: #171717;">What we did</p>
@@ -221,14 +222,14 @@
 
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin-top: 14px;">
       <div style="padding: 20px 22px; border-radius: 16px; background: #FBF6EC;">
-        <p style="margin: 0 0 10px; font-size: 11px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: #C98A00;">Feedback</p>
+        <p style="margin: 0 0 10px; font-size: 11px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: #856600;">Feedback</p>
         <ul style="margin: 0; padding: 0; list-style: none; display: grid; gap: 8px;">
           <li style="display:grid;grid-template-columns:14px 1fr;gap:9px;font-size:13.5px;line-height:1.5;color:#5A5A5A;"><span style="color:#C98A00;">•</span><span>A few games shipped with compromised code that let cheaters inject scores manually.</span></li>
           <li style="display:grid;grid-template-columns:14px 1fr;gap:9px;font-size:13.5px;line-height:1.5;color:#5A5A5A;"><span style="color:#C98A00;">•</span><span>Bot accounts were filling pools, squeezing out real players and their winnings.</span></li>
         </ul>
       </div>
       <div style="padding: 20px 22px; border-radius: 16px; background: #FBEAEE;">
-        <p style="margin: 0 0 10px; font-size: 11px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: #E11D64;">Solution</p>
+        <p style="margin: 0 0 10px; font-size: 11px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: #B01048;">Solution</p>
         <ul style="margin: 0; padding: 0; list-style: none; display: grid; gap: 8px;">
           <li style="display:grid;grid-template-columns:14px 1fr;gap:9px;font-size:13.5px;line-height:1.5;color:#5A5A5A;"><span style="color:#E11D64;">•</span><span>Built Zone Fair Play: a report button on every score and automatic banning of bot accounts.</span></li>
           <li style="display:grid;grid-template-columns:14px 1fr;gap:9px;font-size:13.5px;line-height:1.5;color:#5A5A5A;"><span style="color:#E11D64;">•</span><span>Added a CAPTCHA on flagged submissions and made email verification mandatory for every wallet.</span></li>
@@ -244,7 +245,7 @@
       </div>
     </div>
 
-    <p style="margin: 26px 0 12px; font-size: 12px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: #A0A0A0;">More screens</p>
+    <p style="margin: 26px 0 12px; font-size: 12px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: #737373;">More screens</p>
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px;">
       <div><div style="display:grid;place-items:center;background:#000;border-radius:14px;overflow:hidden;aspect-ratio:4/3;"><img src="assets/zone/pdf-10.webp" alt="Email-first sign-in" data-zoom="" loading="lazy" style="width:100%;height:100%;object-fit:contain;display:block;"></div><p style="margin:9px 2px 0;font-size:13px;line-height:1.45;color:#6E6E6E;"><span style="color:#E11D64;font-weight:600;">↳ Sign-in, step 1</span> — email sits above the wallet options, so most players never touch crypto.</p></div>
       <div><div style="display:grid;place-items:center;background:#000;border-radius:14px;overflow:hidden;aspect-ratio:4/3;"><img src="assets/zone/pdf-11.webp" alt="Magic-link email" data-zoom="" loading="lazy" style="width:100%;height:100%;object-fit:contain;display:block;"></div><p style="margin:9px 2px 0;font-size:13px;line-height:1.45;color:#6E6E6E;"><span style="color:#E11D64;font-weight:600;">↳ Sign-in, step 2</span> — enter an email, get a magic link; the wallet is created quietly in the background.</p></div>
@@ -268,19 +269,19 @@
   <!-- VERSION 3 -->
   <section style="padding: 74px 0 0;">
     <div style="display: inline-flex; align-items: center; gap: 8px; height: 28px; padding: 0 13px; margin: 0 0 18px; border-radius: 100px; background: #FEF0C4;">
-      <span style="font-size: 12px; font-weight: 600; letter-spacing: -0.1px; color: #8A6A00;">Version 3 · Event-based platform</span>
+      <span style="font-size: 12px; font-weight: 600; letter-spacing: -0.1px; color: #856600;">Version 3 · Event-based platform</span>
     </div>
     <div style="display: flex; gap: 16px; flex-wrap: wrap;">
       <div style="flex: 1 1 380px; height: clamp(280px, 32vw, 360px); background: #000; border-radius: 16px; overflow: hidden; display: grid; place-items: center;"><img src="assets/zone/pdf-12.webp" alt="Christmas theme web home" data-zoom="" loading="lazy" style="width: 100%; height: 100%; object-fit: contain; display: block;"></div>
       <div style="flex: 0 0 190px; height: clamp(280px, 32vw, 360px); background: #000; border-radius: 16px; overflow: hidden; display: grid; place-items: center;"><img src="assets/zone/pdf-13.webp" alt="Christmas theme mobile home" data-zoom="" loading="lazy" style="width: 100%; height: 100%; object-fit: contain; display: block;"></div>
     </div>
-    <p style="margin: 10px 2px 0; font-size: 12.5px; color: #8D8D8D;">Web and mobile — the Christmas seasonal reskin with holiday drops that gave players a reason to return.</p>
+    <p style="margin: 10px 2px 0; font-size: 12.5px; color: #737373;">Web and mobile — the Christmas seasonal reskin with holiday drops that gave players a reason to return.</p>
 
     <div style="display: flex; gap: 16px; flex-wrap: wrap; margin-top: 16px;">
       <div style="flex: 1 1 380px; height: clamp(280px, 32vw, 360px); background: #000; border-radius: 16px; overflow: hidden; display: grid; place-items: center;"><img src="assets/zone/pdf-16.webp" alt="Crypto Summer web home" data-zoom="" loading="lazy" style="width: 100%; height: 100%; object-fit: contain; display: block;"></div>
       <div style="flex: 0 0 190px; height: clamp(280px, 32vw, 360px); background: #000; border-radius: 16px; overflow: hidden; display: grid; place-items: center;"><img src="assets/zone/pdf-15.webp" alt="Crypto Summer mobile home" data-zoom="" loading="lazy" style="width: 100%; height: 100%; object-fit: contain; display: block;"></div>
     </div>
-    <p style="margin: 10px 2px 0; font-size: 12.5px; color: #8D8D8D;">Web and mobile — a full seasonal reskin (Crypto Summer) with new head-to-head games.</p>
+    <p style="margin: 10px 2px 0; font-size: 12.5px; color: #737373;">Web and mobile — a full seasonal reskin (Crypto Summer) with new head-to-head games.</p>
 
     <div style="margin-top: 26px; padding: 22px 24px; border-radius: 18px; background: #F7F7F7;">
       <p style="margin: 0 0 12px; font-size: 11px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: #171717;">What we did</p>
@@ -294,14 +295,14 @@
 
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin-top: 14px;">
       <div style="padding: 20px 22px; border-radius: 16px; background: #FBF6EC;">
-        <p style="margin: 0 0 10px; font-size: 11px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: #C98A00;">Feedback</p>
+        <p style="margin: 0 0 10px; font-size: 11px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: #856600;">Feedback</p>
         <ul style="margin: 0; padding: 0; list-style: none; display: grid; gap: 8px;">
           <li style="display:grid;grid-template-columns:14px 1fr;gap:9px;font-size:13.5px;line-height:1.5;color:#5A5A5A;"><span style="color:#C98A00;">•</span><span>Engagement dipped in the quiet stretches between big launches.</span></li>
           <li style="display:grid;grid-template-columns:14px 1fr;gap:9px;font-size:13.5px;line-height:1.5;color:#5A5A5A;"><span style="color:#C98A00;">•</span><span>Solo leaderboards felt impersonal, so individual wins didn't carry much weight.</span></li>
         </ul>
       </div>
       <div style="padding: 20px 22px; border-radius: 16px; background: #FBEAEE;">
-        <p style="margin: 0 0 10px; font-size: 11px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: #E11D64;">Solution</p>
+        <p style="margin: 0 0 10px; font-size: 11px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: #B01048;">Solution</p>
         <ul style="margin: 0; padding: 0; list-style: none; display: grid; gap: 8px;">
           <li style="display:grid;grid-template-columns:14px 1fr;gap:9px;font-size:13.5px;line-height:1.5;color:#5A5A5A;"><span style="color:#E11D64;">•</span><span>A recurring calendar of themed events kept the platform feeling fresh between milestones.</span></li>
           <li style="display:grid;grid-template-columns:14px 1fr;gap:9px;font-size:13.5px;line-height:1.5;color:#5A5A5A;"><span style="color:#E11D64;">•</span><span>Named opponents and social invites put a real human on the other side of every match.</span></li>
@@ -318,7 +319,7 @@
       </div>
     </div>
 
-    <p style="margin: 26px 0 12px; font-size: 12px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: #A0A0A0;">More screens</p>
+    <p style="margin: 26px 0 12px; font-size: 12px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: #737373;">More screens</p>
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px;">
       <div><div style="display:grid;place-items:center;background:#000;border-radius:14px;overflow:hidden;aspect-ratio:4/3;"><img src="assets/zone/pdf-26.webp" alt="PvP challenge" data-zoom="" loading="lazy" style="width:100%;height:100%;object-fit:contain;display:block;"></div><p style="margin:9px 2px 0;font-size:13px;line-height:1.45;color:#6E6E6E;"><span style="color:#E11D64;font-weight:600;">↳ PvP</span> — challenge a friend directly and play head-to-head for the win.</p></div>
       <div><div style="display:grid;place-items:center;background:#000;border-radius:14px;overflow:hidden;aspect-ratio:4/3;"><img src="assets/zone/pdf-27.webp" alt="Ludo PvP mobile" data-zoom="" loading="lazy" style="width:100%;height:100%;object-fit:contain;display:block;"></div><p style="margin:9px 2px 0;font-size:13px;line-height:1.45;color:#6E6E6E;"><span style="color:#E11D64;font-weight:600;">↳ PvP on mobile</span> — the same one-on-one format built for a phone screen.</p></div>
@@ -363,7 +364,7 @@
         <span style="padding: 7px 14px; border-radius: 100px; background: rgba(255,255,255,.08); font-size: 13px; font-weight: 500; color: #D4D4D4;">AlgoStake</span>
         <span style="padding: 7px 14px; border-radius: 100px; background: rgba(255,255,255,.08); font-size: 13px; font-weight: 500; color: #D4D4D4;">Cometa</span>
       </div>
-      <p style="margin: 0 0 16px; font-size: 11px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: #6E6E6E;">Impact to date</p>
+      <p style="margin: 0 0 16px; font-size: 11px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: #9C9C9C;">Impact to date</p>
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 1px; background: rgba(255,255,255,.1); border-radius: 18px; overflow: hidden;">
         <div style="padding: 28px 22px; background: #171717;">
           <p style="margin: 0 0 6px; font-size: clamp(26px, 3.6vw, 40px); line-height: 1; font-weight: 600; letter-spacing: -1.6px; color: #fff;">606K+</p>
@@ -385,7 +386,7 @@
     </div>
 
     <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; margin-top: 56px; padding: 34px 0 100px; border-top: 1px solid #E9E9E9;">
-      <p style="margin: 0; font-size: 15px; color: #8D8D8D;">Next project</p>
+      <p style="margin: 0; font-size: 15px; color: #737373;">Next project</p>
       <a href="WBL%20Case%20Study.dc.html" style="display: flex; align-items: center; gap: 12px; font-size: clamp(20px, 3vw, 28px); font-weight: 500; letter-spacing: -1px; color: #171717;">
         Cutting league setup time by 30% at WBL
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>

@@ -428,19 +428,6 @@
 </div>
 
 
-
-<div style="max-width: 1030px; margin: 0 auto; padding: 0 32px;">
-  <section style="padding: 72px 0 0; display: none;">
-    <p data-reveal="" style="margin: 0 0 18px; font-family: 'Caveat', cursive; font-size: 24px; color: #8D8D8D;">What I bring</p>
-    <div style="display: flex; flex-wrap: wrap; gap: 10px;">
-      <sc-for list="{{ tools }}" as="tool" hint-placeholder-count="14">
-        <span style="display: flex; align-items: center; height: 40px; padding: 0 18px; border-radius: 100px; background: #F6F6F6; font-size: 14.5px; font-weight: 500; letter-spacing: -0.1px; color: #171717;">{{ tool }}</span>
-      </sc-for>
-    </div>
-  </section>
-
-</div>
-
 <footer style="position: relative; width: 100%; margin-top: 112px; overflow: hidden; user-select: none;">
   <div style="max-width: 1030px; margin: 0 auto; padding: 0 32px 10px; display: flex; align-items: baseline; gap: 12px;">
     <h2 style="margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -0.7px;">My stack</h2>
@@ -524,19 +511,8 @@ const ROLES = [
   { company: "Brainplay", position: "UI/UX Intern", dates: "DEC 2018 — MAR 2019", blurb: "First design role. Supported product screens and design-system work and learned to ship to real users." }
 ];
 
-const ACHIEVEMENTS = [
-  { value: "600K+", label: "Unique users on Zone, with 21M transactions" },
-  { value: "30%", label: "Faster league creation after workflow redesign" },
-  { value: "20–30%", label: "Higher signup conversion from a simpler onboarding" },
-  { value: "15–20%", label: "Better retention through interaction design" }
-];
-
 const TAGS_A = ["Product thinking", "Interaction design", "User research", "Usability testing"];
 const TAGS_B = ["Design to code", "Motion and micro-interactions", "AI-led experiences", "Interface clarity", "Storytelling"];
-
-const TOOLS = ["Figma", "Adobe XD", "Sketch", "Photoshop", "Illustrator", "Invision", "Zeplin", "Lottie", "Jitter", "HTML", "CSS", "JavaScript", "React", "Node"];
-
-const SKILLS = TOOLS;
 
 const STACK = [
   { name: "Figma", slug: "figma" },
@@ -1154,7 +1130,6 @@ class Component extends DCLogic {
           body: "display:grid;grid-template-rows:" + (open ? "1fr" : "0fr") + ";transition:grid-template-rows .34s ease;overflow:hidden;"
         });
       }),
-      achievements: ACHIEVEMENTS,
       tools: TAGS_A.concat(TAGS_B),
       pgRef: this.pg,
       gridRef: this.grid,

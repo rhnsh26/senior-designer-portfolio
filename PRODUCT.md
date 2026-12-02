@@ -26,17 +26,18 @@ The site is a five-page static build: a homepage plus four case-study pages (Zon
 
 - Static site, no build step, no framework — pages run straight from the filesystem or a plain static host.
 - The `.dc.html` filenames and the design-canvas authoring format are a hard constraint; do not rename or convert them to plain `.html`.
-- Homepage's featured cards currently surface only Zone and WBL; ExamArena and Uniqlo exist as routed pages but are not yet linked from the homepage (open item, not necessarily a defect — confirm with Rohan before changing the featured set).
-- `uploads/` holds ~30MB of uncompressed originals and is gitignored; the live site must keep loading the compressed copies from `assets/` instead.
+- Homepage features Zone and WBL. ExamArena is linked from the "More case studies" row and labeled "Prototype" (it was self-initiated and prototyped, not shipped). The Uniqlo audit is not linked from the homepage (Rohan, 2026-12-02); its page stays live at `/uniqlo`.
+- `uploads/` holds ~30MB of uncompressed originals and is gitignored; the live site must keep loading the compressed copies from `assets/` instead. The Design gallery loads `assets/gallery/*.webp`.
 
 ## Evidence on Hand
 
 All figures and employer names below are confirmed real and must be preserved exactly — no invented or adjusted numbers:
 
-- **Zone** (Web3 gaming, LeagueSportsCo): scaled to 600K+ players and 21M transactions on Algorand; engagement up 25% in six months.
+- **Zone** (Web3 gaming, LeagueSportsCo): scaled to 600K+ players and 21M transactions on Algorand; engagement up 25% in six months. All other figures on the `/zone` case study (research stats, version results, Version 4 stats, BNB Chain) were confirmed real by Rohan on 2026-12-02.
 - **WBL — World Bowling League** (tournament ops, LeagueSportsCo): cut league setup time by 30%, replacing a tangle of forms with a stepped flow.
-- **ExamArena** (EdTech): capture, schedule, and focus-mode flows with rewards to keep students on plan.
+- **ExamArena** (EdTech): capture, schedule, and focus-mode flows with rewards to keep students on plan. Self-initiated; prototyped, not shipped. No outcome metrics.
 - **Uniqlo App UX audit**: reworked imagery, variant selection, and add-to-cart path — a self-directed audit, not client/employer work.
+- **Banned metrics:** the two unverified achievement figures that used to sit hidden in the homepage source (a signup-conversion lift and a retention lift) must never appear on the site or in its source (Rohan, 2026-12-02). They were deleted on branch `quickwins-v1`; don't reintroduce them in any wording.
 - Employment history: LeagueSportsCo (Design Lead, Feb 2021–present), Qume (UI/UX Designer, Mar 2020–Feb 2021, crypto exchange + yield dashboard), Griffex (UI/UX Designer, Jun 2019–Feb 2020, exchange landing + wallet), Brainplay (UI/UX Intern, Dec 2018–Mar 2019, first design role).
 - CV available as `assets/Rohan-Sharma-CV.pdf`.
 - A "Design gallery" section links out to a Figma file for additional shipped screens (link, not embedded evidence — do not fabricate its contents).

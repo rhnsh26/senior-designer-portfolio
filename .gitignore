@@ -1,9 +1,8 @@
-# Source material. The live site loads the compressed copies in assets/,
-# so the raw multi-megabyte originals don't need to ship.
-# Exception: the portfolio's Design Gallery reads straight from uploads/.
+# Source material. The live site loads the compressed copies in assets/
+# (the Design Gallery now reads assets/gallery/), so the raw multi-megabyte
+# originals don't need to ship. Note: the gallery PNGs committed before this
+# change are still tracked until they are explicitly untracked.
 uploads/*
-!uploads/Design Gallery/
-!uploads/Design Gallery/**
 
 # Working files
 screenshots/

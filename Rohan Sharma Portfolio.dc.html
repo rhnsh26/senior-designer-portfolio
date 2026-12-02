@@ -470,31 +470,34 @@ const STUDIES = [
 ];
 
 const GALLERY = [
-  { name: "Zone", desc: "Landing page", file: "Zone Landing Page.png" },
-  { name: "AFK Elephants", desc: "Zone NFT landing page", file: "AFK Elephants - Zone NFT landing page.png" },
-  { name: "Bit Billionaire", desc: "Telegram game app", file: "Bit Billionaire 1 _ A telegram game app.png", mobile: true },
-  { name: "Griffex", desc: "Landing page", file: "Griffex Landing page.png" },
-  { name: "Project Artha", desc: "Staking page", file: "Project Artha stake page.png" },
-  { name: "Trybl", desc: "Telegram mini app", file: "Trybl telegram mini app.png", mobile: true },
-  { name: "Qume", desc: "Landing page", file: "Qume Landing page.png" },
-  { name: "Team Blue Rising", desc: "E1 boat racing team co-owned by Virat Kohli", file: "Team Blue Rising - E1 electric boat racing team co owned by Virat Kohli.png" },
-  { name: "WBL App", desc: "For players", file: "WBL App _ For players.png" },
-  { name: "Gamer Dojo", desc: "Events ecosystem", file: "Gamer Dojo.png" },
-  { name: "Griffex", desc: "Wallet screen", file: "Griffex Wallet screen.png" },
-  { name: "Bit Billionaire", desc: "Telegram game app", file: "BIt Billionaire 2 _ A telegram game app.png", mobile: true },
-  { name: "Project Artha", desc: "Decentralized lending protocol", file: "Project Artha_ A decentralised lending protocol.png" },
-  { name: "Trybl", desc: "AI-powered operations platform", file: "Trybl _ AI powered operation platform.png" },
-  { name: "WBL", desc: "Watch app", file: "WBL Watch App.png", mobile: true },
-  { name: "Qume", desc: "Yield page", file: "Qume yield page.png" },
-  { name: "Trybl", desc: "AI-powered game generator", file: "Trybl _ Ai powered Game GenAI.png" },
-  { name: "WBL", desc: "App screen", file: "WBL app screen.png" }
+  { name: "Zone", desc: "Landing page", file: "zone-landing-page.webp" },
+  { name: "AFK Elephants", desc: "Zone NFT landing page", file: "afk-elephants-zone-nft-landing-page.webp" },
+  { name: "Bit Billionaire", desc: "Telegram game app", file: "bit-billionaire-1-a-telegram-game-app.webp", mobile: true },
+  { name: "Griffex", desc: "Landing page", file: "griffex-landing-page.webp" },
+  { name: "Project Artha", desc: "Staking page", file: "project-artha-stake-page.webp" },
+  { name: "Trybl", desc: "Telegram mini app", file: "trybl-telegram-mini-app.webp", mobile: true },
+  { name: "Qume", desc: "Landing page", file: "qume-landing-page.webp" },
+  { name: "Team Blue Rising", desc: "E1 boat racing team co-owned by Virat Kohli", file: "team-blue-rising-e1-electric-boat-racing-team-co-owned-by-virat-kohli.webp" },
+  { name: "WBL App", desc: "For players", file: "wbl-app-for-players.webp" },
+  { name: "Gamer Dojo", desc: "Events ecosystem", file: "gamer-dojo.webp" },
+  { name: "Griffex", desc: "Wallet screen", file: "griffex-wallet-screen.webp" },
+  { name: "Bit Billionaire", desc: "Telegram game app", file: "bit-billionaire-2-a-telegram-game-app.webp", mobile: true },
+  { name: "Project Artha", desc: "Decentralized lending protocol", file: "project-artha-a-decentralised-lending-protocol.webp" },
+  { name: "Trybl", desc: "AI-powered operations platform", file: "trybl-ai-powered-operation-platform.webp" },
+  { name: "WBL", desc: "Watch app", file: "wbl-watch-app.webp", mobile: true },
+  { name: "Qume", desc: "Yield page", file: "qume-yield-page.webp" },
+  { name: "Trybl", desc: "AI-powered game generator", file: "trybl-ai-powered-game-genai.webp" },
+  { name: "WBL", desc: "App screen", file: "wbl-app-screen.webp" }
 ];
 
-function galCard(g) {
-  const url = "uploads/Design Gallery/" + g.file;
+// Compressed WebP copies (840px wide / 730px tall, q0.8) of the PNG originals kept in uploads/.
+// `load` stays false until the gallery is near the viewport, so the images don't count toward first load.
+function galCard(g, load) {
+  const url = "assets/gallery/" + g.file;
+  const bgImg = load ? "background-image:url(\"" + url + "\");" : "";
   const img = g.mobile
-    ? "position:absolute;inset:0;background-repeat:no-repeat;background-image:url(\"" + url + "\");background-size:auto 112%;background-position:center;"
-    : "position:absolute;top:15%;left:14%;right:-7%;bottom:-9%;background-repeat:no-repeat;background-image:url(\"" + url + "\");background-size:cover;background-position:top left;border-radius:10px;box-shadow:0 22px 55px rgba(0,0,0,.16);";
+    ? "position:absolute;inset:0;background-repeat:no-repeat;" + bgImg + "background-size:auto 112%;background-position:center;"
+    : "position:absolute;top:15%;left:14%;right:-7%;bottom:-9%;background-repeat:no-repeat;" + bgImg + "background-size:cover;background-position:top left;border-radius:10px;box-shadow:0 22px 55px rgba(0,0,0,.16);";
   return {
     name: g.name,
     desc: g.desc,
@@ -535,7 +538,7 @@ const STACK = [
 ];
 
 class Component extends DCLogic {
-  state = { mail: "Copy email", nav: 0, hover: -1, openRole: 0, mobileNavOpen: false };
+  state = { mail: "Copy email", nav: 0, hover: -1, openRole: 0, mobileNavOpen: false, galleryOn: false };
   track = React.createRef();
   track2 = React.createRef();
   mail = React.createRef();
@@ -971,6 +974,17 @@ class Component extends DCLogic {
     };
     this.syncAnim();
     document.addEventListener("visibilitychange", this.syncAnim);
+
+    // load gallery images only when the gallery is within ~1.5 screens of the viewport
+    const gal = document.getElementById("gallery");
+    if (gal && "IntersectionObserver" in window) {
+      this.galIo = new IntersectionObserver((entries) => {
+        if (entries.some((e) => e.isIntersecting)) { this.setState({ galleryOn: true }); this.galIo.disconnect(); }
+      }, { rootMargin: "150% 0px 150% 0px" });
+      this.galIo.observe(gal);
+    } else {
+      this.setState({ galleryOn: true });
+    }
   }
 
   componentWillUnmount() {
@@ -980,6 +994,7 @@ class Component extends DCLogic {
     if (this.curLeave) document.removeEventListener("mouseleave", this.curLeave);
     document.documentElement.classList.remove("has-cur");
     if (this.io) this.io.disconnect();
+    if (this.galIo) this.galIo.disconnect();
     if (this._marqueeRaf) cancelAnimationFrame(this._marqueeRaf);
     clearInterval(this.scanTimer);
     window.removeEventListener("scroll", this.onScroll);
@@ -1120,8 +1135,8 @@ class Component extends DCLogic {
           ? "position:relative;aspect-ratio:4 / 3;overflow:hidden;"
           : "position:relative;aspect-ratio:4 / 3;border-radius:10px 10px 0 0;overflow:hidden;",
         bg: "position:absolute;inset:0;background-image:url('" + s.src + "');background-size:cover;background-position:center;" })),
-      galleryDoubled: (() => { const r = GALLERY.slice(0, 9); return r.concat(r).map(galCard); })(),
-      galleryDoubled2: (() => { const r = GALLERY.slice(9); return r.concat(r).map(galCard); })(),
+      galleryDoubled: (() => { const r = GALLERY.slice(0, 9); return r.concat(r).map(g => galCard(g, this.state.galleryOn)); })(),
+      galleryDoubled2: (() => { const r = GALLERY.slice(9); return r.concat(r).map(g => galCard(g, this.state.galleryOn)); })(),
       roles: ROLES.map((r, i) => {
         const open = this.state.openRole === i;
         return Object.assign({}, r, {
